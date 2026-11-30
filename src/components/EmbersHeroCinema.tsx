@@ -1,0 +1,519 @@
+import { useEffect, useRef, useState } from 'react';
+import { PORTFOLIO_CASES, type PortfolioCase } from '../data/kemalabData';
+import { clamp, stepCriticallyDampedSpring, type SpringState } from '../utils/choreography';
+import {
+  EMBERS_ASSETS,
+  EMBERS_EASINGS,
+  KEMALAB_LETTER_DELAYS,
+  KEMALAB_WORD,
+  cleanMoundsImageToBlobUrl,
+  computeEmbersDiveState,
+} from '../utils/embersEngine';
+
+interface EmbersHeroCinemaProps {
+  reducedMotion: boolean;
+  autostart: boolean;
+  onDiveProgress?: (progress: number) => void;
+  onExploreDive: () => void;
+  onOpenCase: (item: PortfolioCase) => void;
+  onContinueDown: () => void;
+}
+
+const FEATURED_SHOWCASE_CASES: PortfolioCase[] = [
+  PORTFOLIO_CASES.kfit,
+  PORTFOLIO_CASES.aurum,
+  PORTFOLIO_CASES.atlas,
+];
+
+function cancelAllAnimations(el: HTMLElement | null): void {
+  if (!el || typeof el.getAnimations !== 'function') return;
+  for (const anim of el.getAnimations()) {
+    anim.cancel();
+  }
+}
+
+export function EmbersHeroCinema({
+  reducedMotion,
+  autostart,
+  onDiveProgress,
+  onExploreDive,
+  onOpenCase,
+  onContinueDown,
+}: EmbersHeroCinemaProps) {
+  const [moundsUrl, setMoundsUrl] = useState<string>(EMBERS_ASSETS.moundsCutout);
+  const [introStarted, setIntroStarted] = useState<boolean>(reducedMotion || autostart);
+
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLElement>(null);
+  const plateH1Ref = useRef<HTMLImageElement>(null);
+  const plateS2Ref = useRef<HTMLImageElement>(null);
+  const fgRef = useRef<HTMLDivElement>(null);
+  const moundLeftRef = useRef<HTMLImageElement>(null);
+  const moundRightRef = useRef<HTMLImageElement>(null);
+  const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const whisperWrapRef = useRef<HTMLDivElement>(null);
+  const whisperInnerRef = useRef<HTMLDivElement>(null);
+
+  const s2WrapRef = useRef<HTMLDivElement>(null);
+  const s2TitleRef = useRef<HTMLHeadingElement>(null);
+  const s2BodyRef = useRef<HTMLParagraphElement>(null);
+  const s2ArrowRef = useRef<HTMLButtonElement>(null);
+  const s2CardRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const introDoneRef = useRef<boolean>(reducedMotion || autostart);
+  const springRef = useRef<SpringState>({ value: 0, velocity: 0 });
+  const onDiveProgressRef = useRef(onDiveProgress);
+  onDiveProgressRef.current = onDiveProgress;
+
+  // 1. Embers Foundry load sequence: clean mounds PNG green fringe + entrance choreography
+  useEffect(() => {
+    let active = true;
+    let blobUrlToRevoke: string | null = null;
+    const timers: number[] = [];
+
+    const heroDecodePromise = new Promise<void>((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve();
+      img.onerror = () => resolve();
+      img.src = EMBERS_ASSETS.heroPlate;
+    });
+
+    const fontsPromise =
+      typeof document !== 'undefined' && 'fonts' in document
+        ? document.fonts.ready.then(() => undefined).catch(() => undefined)
+        : Promise.resolve();
+
+    const moundsPromise = cleanMoundsImageToBlobUrl(EMBERS_ASSETS.moundsCutout).then((url) => {
+      if (!active) {
+        if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+        return;
+      }
+      if (url.startsWith('blob:')) {
+        blobUrlToRevoke = url;
+      }
+      setMoundsUrl(url);
+    });
+
+    const clearIntroAnimations = () => {
+      cancelAllAnimations(plateH1Ref.current);
+      cancelAllAnimations(moundLeftRef.current);
+      cancelAllAnimations(moundRightRef.current);
+      cancelAllAnimations(whisperInnerRef.current);
+      for (const el of letterRefs.current) cancelAllAnimations(el);
+    };
+
+    if (reducedMotion || autostart) {
+      introDoneRef.current = true;
+      setIntroStarted(true);
+      document.body.classList.add('revealed');
+    } else {
+      let started = false;
+      const startIntro = () => {
+        if (started || !active) return;
+        started = true;
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (!active) return;
+            setIntroStarted(true);
+            document.body.classList.add('revealed');
+
+            // If user already scrolled before intro finished, hand off directly to scroll-dive
+            if (window.scrollY > 4) {
+              introDoneRef.current = true;
+              return;
+            }
+
+            if (plateH1Ref.current) {
+              plateH1Ref.current.animate(
+                [{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }],
+                { duration: 1350, easing: EMBERS_EASINGS.QOUT, fill: 'none' }
+              );
+            }
+
+            if (moundRightRef.current) {
+              moundRightRef.current.animate(
+                [{ transform: 'translate3d(45%, 0, 0)' }, { transform: 'translate3d(0%, 0, 0)' }],
+                { delay: 0, duration: 1700, easing: EMBERS_EASINGS.QOUT, fill: 'none' }
+              );
+            }
+
+            if (moundLeftRef.current) {
+              moundLeftRef.current.animate(
+                [{ transform: 'translate3d(-45%, 0, 0)' }, { transform: 'translate3d(0%, 0, 0)' }],
+                { delay: 40, duration: 1700, easing: EMBERS_EASINGS.QOUT, fill: 'none' }
+              );
+            }
+
+            if (whisperInnerRef.current) {
+              whisperInnerRef.current.animate(
+                [
+                  { transform: 'translate3d(0, -110%, 0)', opacity: 0 },
+                  { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+                ],
+                { delay: 380, duration: 820, easing: EMBERS_EASINGS.COUT, fill: 'none' }
+              );
+            }
+
+            letterRefs.current.forEach((el, idx) => {
+              if (!el) return;
+              const letterDelay = 600 + (KEMALAB_LETTER_DELAYS[idx] ?? idx * 70);
+              el.animate(
+                [
+                  { opacity: 0, transform: 'translate3d(0, 0.06em, 0)' },
+                  { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                ],
+                { delay: letterDelay, duration: 450, easing: EMBERS_EASINGS.COUT, fill: 'both' }
+              );
+            });
+
+            const doneId = window.setTimeout(() => {
+              if (!active) return;
+              clearIntroAnimations();
+              introDoneRef.current = true;
+            }, 1750);
+            timers.push(doneId);
+          });
+        });
+      };
+
+      const failsafeId = window.setTimeout(startIntro, 2000);
+      timers.push(failsafeId);
+
+      Promise.all([fontsPromise, heroDecodePromise, moundsPromise]).then(() => {
+        window.clearTimeout(failsafeId);
+        startIntro();
+      });
+    }
+
+    const onEarlyScroll = () => {
+      if (!introDoneRef.current && window.scrollY > 4) {
+        clearIntroAnimations();
+        introDoneRef.current = true;
+      }
+    };
+    window.addEventListener('scroll', onEarlyScroll, { passive: true });
+
+    return () => {
+      active = false;
+      window.removeEventListener('scroll', onEarlyScroll);
+      for (const id of timers) window.clearTimeout(id);
+      if (blobUrlToRevoke) {
+        URL.revokeObjectURL(blobUrlToRevoke);
+      }
+    };
+  }, [autostart, reducedMotion]);
+
+  // 2. Single Critically-Damped Spring rAF Loop for AERIS-style Exponential Inward Zoom Dive
+  useEffect(() => {
+    let rafId = 0;
+    let lastTime = performance.now();
+    let lastAppliedP = -1;
+    let forceApply = true;
+
+    const onResize = () => {
+      forceApply = true;
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const applyDiveState = (P: number) => {
+      const dive = computeEmbersDiveState(P, window.innerHeight);
+
+      if (stageRef.current) {
+        stageRef.current.dataset.diveProgress = P.toFixed(3);
+        stageRef.current.dataset.cinemaState = dive.s2Interactive ? 's2' : 'hero';
+      }
+
+      if (onDiveProgressRef.current) {
+        onDiveProgressRef.current(P);
+      }
+
+      // Hero background plate: exponential 2^f inward zoom straight into the center portal
+      if (plateH1Ref.current) {
+        const visible = dive.heroPlateOpacity > 0.004;
+        plateH1Ref.current.style.visibility = visible ? 'visible' : 'hidden';
+        plateH1Ref.current.style.transform = `scale(${dive.heroPlateScale.toFixed(4)})`;
+        plateH1Ref.current.style.opacity = dive.heroPlateOpacity.toFixed(3);
+      }
+
+      // Nested inner portal plate (Section 2 courtyard emerging from inside the glowing gate)
+      if (plateS2Ref.current) {
+        const visible = dive.s2PlateOpacity > 0.004;
+        plateS2Ref.current.style.visibility = visible ? 'visible' : 'hidden';
+        plateS2Ref.current.style.transform = `scale(${dive.s2PlateScale.toFixed(4)})`;
+        plateS2Ref.current.style.opacity = dive.s2PlateOpacity.toFixed(3);
+
+        if (dive.s2MaskInnerPct >= 115) {
+          plateS2Ref.current.style.maskImage = 'none';
+          plateS2Ref.current.style.webkitMaskImage = 'none';
+        } else {
+          const mask = `radial-gradient(circle at 50% 50%, #000 ${dive.s2MaskInnerPct.toFixed(1)}%, transparent ${dive.s2MaskOuterPct.toFixed(1)}%)`;
+          plateS2Ref.current.style.maskImage = mask;
+          plateS2Ref.current.style.webkitMaskImage = mask;
+        }
+      }
+
+      // Foreground rock mounds + giant KEMALAB wordmark
+      if (fgRef.current) {
+        fgRef.current.style.visibility = dive.moundOpacity > 0.004 ? 'visible' : 'hidden';
+      }
+
+      if (moundLeftRef.current) {
+        moundLeftRef.current.style.transform = `translate3d(${dive.moundLeftX.toFixed(2)}%, 0, 0) scale(${dive.moundScale.toFixed(4)})`;
+        moundLeftRef.current.style.opacity = dive.moundOpacity.toFixed(3);
+      }
+
+      if (moundRightRef.current) {
+        moundRightRef.current.style.transform = `translate3d(${dive.moundRightX.toFixed(2)}%, 0, 0) scale(${dive.moundScale.toFixed(4)})`;
+        moundRightRef.current.style.opacity = dive.moundOpacity.toFixed(3);
+      }
+
+      letterRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const drop = dive.letterDropPcts[idx] ?? 0;
+        const op = dive.letterOpacities[idx] ?? 1;
+        el.style.transform = `translate3d(0, ${drop.toFixed(2)}%, 0)`;
+        el.style.opacity = op.toFixed(3);
+      });
+
+      // Clean State 1 whisper bar
+      if (whisperWrapRef.current) {
+        whisperWrapRef.current.style.visibility = dive.whisperOpacity > 0.004 ? 'visible' : 'hidden';
+        whisperWrapRef.current.style.pointerEvents = dive.h1Interactive ? 'auto' : 'none';
+      }
+      if (whisperInnerRef.current) {
+        whisperInnerRef.current.style.transform = `translate3d(0, ${dive.whisperY.toFixed(2)}px, 0)`;
+        whisperInnerRef.current.style.opacity = dive.whisperOpacity.toFixed(3);
+      }
+
+      // Section 2 Showcase UI (glide-then-settle out of the dive)
+      if (s2WrapRef.current) {
+        const s2Vis = dive.s2TitleOpacity > 0.004 || dive.s2CardOpacities[0] > 0.004;
+        s2WrapRef.current.style.visibility = s2Vis ? 'visible' : 'hidden';
+        s2WrapRef.current.style.pointerEvents = dive.s2Interactive ? 'auto' : 'none';
+        s2WrapRef.current.setAttribute('aria-hidden', dive.s2Interactive ? 'false' : 'true');
+      }
+
+      if (s2TitleRef.current) {
+        const y = reducedMotion ? 0 : dive.s2TitleY;
+        s2TitleRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        s2TitleRef.current.style.opacity = dive.s2TitleOpacity.toFixed(3);
+      }
+
+      if (s2BodyRef.current) {
+        const y = reducedMotion ? 0 : dive.s2BodyY;
+        s2BodyRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        s2BodyRef.current.style.opacity = dive.s2BodyOpacity.toFixed(3);
+      }
+
+      if (s2ArrowRef.current) {
+        const y = reducedMotion ? 0 : dive.s2ArrowY;
+        s2ArrowRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        s2ArrowRef.current.style.opacity = dive.s2ArrowOpacity.toFixed(3);
+      }
+
+      s2CardRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const y = reducedMotion ? 0 : dive.s2CardYs[idx] ?? 0;
+        const op = dive.s2CardOpacities[idx] ?? 0;
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        el.style.opacity = op.toFixed(3);
+      });
+    };
+
+    const tick = (now: number) => {
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      const trackEl = trackRef.current;
+      const maxDiveScroll = trackEl
+        ? Math.max(1, trackEl.offsetHeight - window.innerHeight)
+        : Math.max(1, window.innerHeight * 1.6);
+
+      const targetScroll = clamp(window.scrollY, 0, maxDiveScroll);
+      const omega = reducedMotion ? 40 : 7.2;
+
+      springRef.current = stepCriticallyDampedSpring(springRef.current, targetScroll, dt, omega);
+      const P = clamp(springRef.current.value / maxDiveScroll, 0, 1);
+
+      if (introDoneRef.current && (forceApply || Math.abs(P - lastAppliedP) > 0.0004)) {
+        forceApply = false;
+        lastAppliedP = P;
+        applyDiveState(P);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    // Apply initial P = 0 frame cleanly when autostart/reducedMotion
+    if (introDoneRef.current) {
+      applyDiveState(0);
+      lastAppliedP = 0;
+    }
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [reducedMotion]);
+
+  const stageClass = [
+    'embers-stage',
+    !introStarted ? 'pre' : '',
+    reducedMotion ? 'rm' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <div id="cinema-dive-track" ref={trackRef} data-surface="obsidian">
+      <section
+        id="cinema-hero"
+        ref={stageRef}
+        className={stageClass}
+        data-cinema-state="hero"
+        data-dive-progress="0.000"
+        aria-label="Apresentação Agência KemaLab"
+      >
+        {/* Layer 1: Straight-on Courtyard Hero Plate — zooms exponentially inward (2^f) */}
+        <img
+          ref={plateH1Ref}
+          src={EMBERS_ASSETS.heroPlate}
+          alt="Pátio arquitetônico escuro com portal metálico e disco incandescente da Agência KemaLab"
+          className="embers-plate plate-h1"
+          fetchPriority="high"
+          decoding="async"
+        />
+
+        {/* Layer 2: Nested Inner Portal Plate — emerges from inside the glowing copper gate */}
+        <img
+          ref={plateS2Ref}
+          src={EMBERS_ASSETS.section2Plate}
+          alt=""
+          aria-hidden="true"
+          className="embers-plate plate-s2"
+          decoding="async"
+        />
+
+        {/* Layer 3: Atmospheric Shade Gradient */}
+        <div className="embers-shade" aria-hidden="true" />
+
+        {/* Layer 4: Foreground Depth Box — Giant KEMALAB tucked BEHIND the two charcoal rock mounds */}
+        <div className="embers-fg" ref={fgRef} aria-hidden="true">
+          <div className="embers-word">
+            <span className="embers-word-scale">
+              {KEMALAB_WORD.map((char, idx) => (
+                <span
+                  key={`${char}-${idx}`}
+                  ref={(el) => {
+                    letterRefs.current[idx] = el;
+                  }}
+                  className={`embers-letter${idx >= 4 ? ' is-copper' : ''}`}
+                >
+                  {char}
+                </span>
+              ))}
+            </span>
+          </div>
+
+          <img
+            ref={moundLeftRef}
+            src={moundsUrl}
+            crossOrigin="anonymous"
+            alt=""
+            className="embers-mound mound-l"
+          />
+          <img
+            ref={moundRightRef}
+            src={moundsUrl}
+            crossOrigin="anonymous"
+            alt=""
+            className="embers-mound mound-r"
+          />
+        </div>
+
+        {/* Layer 5: State 1 Clean Whisper Editorial Bar (Zero text clutter) */}
+        <div className="embers-h1-clean" ref={whisperWrapRef}>
+          <h1 className="sr-only">Agência KemaLab — Sites, SaaS e Automação com IA</h1>
+          <div className="embers-whisper-mask">
+            <div className="embers-whisper-bar" ref={whisperInnerRef}>
+              <p className="embers-whisper-statement">
+                Sites, SaaS &amp; IA <span className="embers-serif-accent">sob medida</span>
+              </p>
+              <div className="embers-whisper-right">
+                <span className="embers-location">São Paulo · BR</span>
+                <button
+                  type="button"
+                  className="embers-explore-link"
+                  onClick={onExploreDive}
+                >
+                  <span>Explorar</span>
+                  <span aria-hidden="true">↓</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Layer 6: State 2 — Courtyard Showcase emerging right out of the inward zoom dive */}
+        <div className="embers-s2" ref={s2WrapRef} aria-hidden="true">
+          <h2 className="embers-s2-title" ref={s2TitleRef}>
+            FORJAMOS
+            <br />
+            PRODUTOS
+            <br />
+            QUE VENDEM.
+          </h2>
+
+          <p className="embers-s2-body" ref={s2BodyRef}>
+            Engenharia digital de precisão em São Paulo. Unimos direção de arte autoral,
+            plataformas SaaS em React e automação comercial 24h no WhatsApp para transformar
+            posicionamento em receita mensurável.
+          </p>
+
+          <button
+            type="button"
+            className="embers-s2-arrow-btn"
+            ref={s2ArrowRef}
+            onClick={onContinueDown}
+            aria-label="Continuar para resultados e métricas"
+          >
+            <svg viewBox="0 0 26 26" className="embers-s2-arrow-svg" aria-hidden="true">
+              <line x1="3" y1="23" x2="23" y2="3" />
+              <polyline points="8 3 23 3 23 18" />
+            </svg>
+            <span className="embers-s2-continue-label">Resultados &amp; Processo ↓</span>
+          </button>
+
+          <div className="embers-s2-cards" role="list" aria-label="Cases em destaque da Agência KemaLab">
+            {FEATURED_SHOWCASE_CASES.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                role="listitem"
+                ref={(el) => {
+                  s2CardRefs.current[idx] = el;
+                }}
+                className="embers-card"
+                onClick={() => onOpenCase(item)}
+                aria-label={`Abrir detalhes do case ${item.title}`}
+              >
+                <span
+                  className="embers-card-img"
+                  style={{ backgroundImage: `url(${item.image})` }}
+                />
+                <span className="embers-card-grad" aria-hidden="true" />
+                <span className="embers-card-meta">
+                  <span className="embers-card-kicker">{item.category}</span>
+                  <span className="embers-card-label">{item.title}</span>
+                  <span className="embers-card-metric">{item.metric}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
