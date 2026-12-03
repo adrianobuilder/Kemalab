@@ -7,7 +7,9 @@ import {
   cleanGreenFringePixel,
   computeEmbersDiveState,
   computeGlideSettleFraction,
+  isMobileViewport,
   parseMp4VideoTrack,
+  shouldLoadDeferredHeroMedia,
   smoothstep,
 } from './embersEngine.ts';
 
@@ -89,4 +91,55 @@ test('computeEmbersDiveState drives continuous exponential inward zoom from Hero
 test('parseMp4VideoTrack safely returns null on empty or malformed buffers', () => {
   assert.equal(parseMp4VideoTrack(new ArrayBuffer(8)), null);
   assert.equal(parseMp4VideoTrack(new ArrayBuffer(128)), null);
+});
+
+test('mobile lazy media gating defers high-res hero assets until the first scroll frame on mobile', () => {
+  assert.equal(isMobileViewport(1440, false), false);
+  assert.equal(isMobileViewport(390, false), true);
+  assert.equal(isMobileViewport(768, false), true);
+  assert.equal(isMobileViewport(1024, true), true);
+
+  // Desktop loads high-res secondary assets eagerly at scrollY = 0
+  assert.equal(
+    shouldLoadDeferredHeroMedia({
+      viewportWidth: 1440,
+      isCoarsePointer: false,
+      scrollY: 0,
+      hasDetectedScrollFrame: false,
+    }),
+    true
+  );
+
+  // Mobile defers high-res secondary assets before the first scroll frame
+  assert.equal(
+    shouldLoadDeferredHeroMedia({
+      viewportWidth: 390,
+      isCoarsePointer: true,
+      scrollY: 0,
+      hasDetectedScrollFrame: false,
+    }),
+    false
+  );
+
+  // Mobile unlocks immediately once the first scroll frame is detected
+  assert.equal(
+    shouldLoadDeferredHeroMedia({
+      viewportWidth: 390,
+      isCoarsePointer: true,
+      scrollY: 0,
+      hasDetectedScrollFrame: true,
+    }),
+    true
+  );
+
+  // Mobile restores immediately when loaded mid-page (scrollY > 0)
+  assert.equal(
+    shouldLoadDeferredHeroMedia({
+      viewportWidth: 390,
+      isCoarsePointer: false,
+      scrollY: 24,
+      hasDetectedScrollFrame: false,
+    }),
+    true
+  );
 });

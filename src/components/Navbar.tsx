@@ -1,10 +1,13 @@
+import { motion } from 'motion/react';
 import { BRAND_ASSETS, NAV_CHAPTERS, TOP_NAV_IDS } from '../data/kemalabData';
 import type { HeaderTheme } from '../utils/choreography';
+import { resolveIndicatorTransition } from '../utils/motionTokens';
 
 interface NavbarProps {
   theme: HeaderTheme;
   activeChapterId: string;
   menuOpen: boolean;
+  reducedMotion?: boolean;
   onNavigate: (target: string) => void;
   onToggleMenu: () => void;
 }
@@ -13,6 +16,7 @@ export function Navbar({
   theme,
   activeChapterId,
   menuOpen,
+  reducedMotion = false,
   onNavigate,
   onToggleMenu,
 }: NavbarProps) {
@@ -20,6 +24,7 @@ export function Navbar({
     (TOP_NAV_IDS as readonly string[]).includes(chapter.id)
   );
   const resolvedTheme = menuOpen ? 'light' : theme;
+  const indicatorTransition = resolveIndicatorTransition(reducedMotion);
 
   return (
     <header
@@ -51,16 +56,28 @@ export function Navbar({
       </button>
 
       <nav className="nav-links" aria-label="Navegação principal">
-        {navLinks.map((chapter) => (
-          <button
-            key={chapter.id}
-            type="button"
-            className={`nav-link${activeChapterId === chapter.id ? ' is-active' : ''}`}
-            onClick={() => onNavigate(chapter.target)}
-          >
-            {chapter.label}
-          </button>
-        ))}
+        {navLinks.map((chapter) => {
+          const isActive = activeChapterId === chapter.id;
+          return (
+            <button
+              key={chapter.id}
+              type="button"
+              className={`nav-link${isActive ? ' is-active' : ''}`}
+              aria-current={isActive ? 'location' : undefined}
+              onClick={() => onNavigate(chapter.target)}
+            >
+              <span>{chapter.label}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="nav-active-underline"
+                  className="nav-link-indicator"
+                  transition={indicatorTransition}
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          );
+        })}
       </nav>
 
       <button

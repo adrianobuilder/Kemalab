@@ -1,7 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { BRAND_ASSETS, STRATA_STEPS } from '../data/kemalabData';
-import { getScrambledText } from '../utils/choreography';
 import { computeStrataDeckTransforms } from '../utils/motionSitesSectionsEngine';
+import {
+  resolveIndicatorTransition,
+  resolveUiTransition,
+} from '../utils/motionTokens';
+import { EditorialReveal } from './EditorialReveal';
 
 interface StrataChapterProps {
   activeStep: 0 | 1 | 2;
@@ -9,23 +14,21 @@ interface StrataChapterProps {
   onSelectStep: (step: 0 | 1 | 2) => void;
 }
 
-const TOTAL_SCRAMBLE_FRAMES = 16;
-
 const LAYER_META = [
   {
-    tag: '01 · INTERFACE',
-    title: 'Direção Editorial & Motion',
-    sub: 'React 19 · SEO Técnico · Core Web Vitals',
+    tag: '01 · SITES & LPS',
+    title: 'Sites & Landing Pages',
+    sub: 'Institucional · Conversão · SEO Local',
   },
   {
-    tag: '02 · PRODUTO SAAS',
-    title: 'Engenharia Full-Stack',
-    sub: 'TypeScript · Supabase · RLS · Stripe',
+    tag: '02 · AUTOMAÇÃO',
+    title: 'Atendimento WhatsApp 24h',
+    sub: 'WhatsApp Cloud API · n8n · IA',
   },
   {
-    tag: '03 · IA & WHATSAPP',
-    title: 'Orquestração Autônoma 24h',
-    sub: 'n8n · WhatsApp Cloud API · CRM',
+    tag: '03 · CRM & FUNIL',
+    title: 'Pipeline Comercial',
+    sub: 'HubSpot · Pipedrive · Kommo · RD',
   },
 ] as const;
 
@@ -35,29 +38,8 @@ export function StrataChapter({
   onSelectStep,
 }: StrataChapterProps) {
   const stepData = STRATA_STEPS[activeStep] ?? STRATA_STEPS[0];
-  const [decodedTitle, setDecodedTitle] = useState(stepData.title);
   const [pointerTilt, setPointerTilt] = useState({ x: 0, y: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setDecodedTitle(stepData.title);
-      return;
-    }
-
-    let frame = 0;
-    setDecodedTitle(getScrambledText(stepData.title, 0, TOTAL_SCRAMBLE_FRAMES));
-
-    const timer = window.setInterval(() => {
-      frame += 1;
-      setDecodedTitle(getScrambledText(stepData.title, frame, TOTAL_SCRAMBLE_FRAMES));
-      if (frame >= TOTAL_SCRAMBLE_FRAMES) {
-        window.clearInterval(timer);
-      }
-    }, 28);
-
-    return () => window.clearInterval(timer);
-  }, [stepData.title, reducedMotion]);
 
   const deck = useMemo(
     () =>
@@ -82,29 +64,32 @@ export function StrataChapter({
     setPointerTilt({ x: 0, y: 0 });
   };
 
+  const textTransition = resolveUiTransition('fast', reducedMotion);
+  const indicatorTransition = resolveIndicatorTransition(reducedMotion);
+
   return (
     <section
       id="engenharia"
       className="editorial-section surface-obsidian strata-section"
       data-surface="obsidian"
-      aria-label="Engenharia em três camadas da Agência KemaLab"
+      aria-label="Ecossistema em três camadas da Agência KemaLab"
       data-active-step={activeStep}
     >
       <div className="editorial-container">
-        <div className="strata-section-header">
+        <EditorialReveal reducedMotion={reducedMotion} className="strata-section-header">
           <div>
-            <div className="strata-section-kicker">04 · Arquitetura Proprietária</div>
+            <div className="strata-section-kicker">04 · Ecossistema Integrado</div>
             <p className="strata-section-hint">
-              Clique ou navegue pelas camadas isométricas para inspecionar a pilha técnica.
+              Clique nas camadas para ver como site, automação e CRM trabalham juntos.
             </p>
           </div>
           <span className="strata-active-readout">
             CAMADA {stepData.number} / 03
           </span>
-        </div>
+        </EditorialReveal>
 
         <div className="strata-grid">
-          {/* MotionSites 3D Exploded Isometric Glass Strata Stage */}
+          {/* 3D Exploded Isometric Glass Strata Stage */}
           <div
             ref={stageRef}
             className="strata-visual-frame strata-deck-stage"
@@ -114,7 +99,7 @@ export function StrataChapter({
           >
             <img
               src={BRAND_ASSETS.strataLayers}
-              alt="Três camadas isométricas de vidro fumê com linhas de dados douradas representando interface, SaaS e automação"
+              alt="Três camadas isométricas de vidro fumê com linhas douradas representando sites, automação e CRM"
               className="strata-visual-img strata-bg-atmosphere"
               referrerPolicy="no-referrer"
               style={{
@@ -160,50 +145,68 @@ export function StrataChapter({
             </div>
 
             <div className="strata-stage-caption">
-              <span>ARQUITETURA EM 3 CAMADAS</span>
-              <span>EXPLODED STACK · INTERATIVO</span>
+              <span>SISTEMA EM 3 CAMADAS</span>
+              <span>VISÃO INTEGRADA · INTERATIVO</span>
             </div>
           </div>
 
           <div className="strata-content">
-            <div className="strata-steps-row" role="tablist" aria-label="Camadas de engenharia">
+            <div className="strata-steps-row" role="tablist" aria-label="Camadas da solução">
               {STRATA_STEPS.map((step, idx) => {
                 const stepIdx = idx as 0 | 1 | 2;
+                const isSelected = activeStep === stepIdx;
                 return (
                   <button
                     key={step.number}
                     type="button"
                     role="tab"
-                    aria-selected={activeStep === stepIdx}
+                    aria-selected={isSelected}
                     aria-label={`Selecionar camada ${step.number}: ${step.title}`}
-                    className={`strata-step-btn${activeStep === stepIdx ? ' is-active' : ''}`}
+                    className={`strata-step-btn${isSelected ? ' is-active' : ''}`}
                     onClick={() => onSelectStep(stepIdx)}
                   >
-                    {step.number}
+                    {isSelected && (
+                      <motion.span
+                        layoutId="strata-active-step-disc"
+                        className="strata-step-disc"
+                        transition={indicatorTransition}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="strata-step-num">{step.number}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div>
-              <div className="strata-kicker">{stepData.kicker}</div>
-              <h2 className="strata-title" style={{ marginTop: '10px' }}>
-                {decodedTitle}
-              </h2>
-            </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={stepData.number}
+                className="strata-copy-panel"
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={textTransition}
+              >
+                <div>
+                  <div className="strata-kicker">{stepData.kicker}</div>
+                  <h2 className="strata-title">{stepData.title}</h2>
+                </div>
 
-            <p className="strata-body">{stepData.description}</p>
+                <p className="strata-body">{stepData.description}</p>
 
-            <div className="strata-metrics">
-              <div className="strata-metric-item">
-                <span className="strata-metric-label">Diferencial</span>
-                <span className="strata-metric-val">{stepData.metrics[0]}</span>
-              </div>
-              <div className="strata-metric-item">
-                <span className="strata-metric-label">Fundação</span>
-                <span className="strata-metric-val">{stepData.metrics[1]}</span>
-              </div>
-            </div>
+                <div className="strata-metrics">
+                  <div className="strata-metric-item">
+                    <span className="strata-metric-label">Diferencial</span>
+                    <span className="strata-metric-val">{stepData.metrics[0]}</span>
+                  </div>
+                  <div className="strata-metric-item">
+                    <span className="strata-metric-label">Fundação</span>
+                    <span className="strata-metric-val">{stepData.metrics[1]}</span>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

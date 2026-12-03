@@ -98,7 +98,7 @@ test('scramble decoder preserves spaces and resolves cleanly at final frame', ()
 });
 
 test('diagnostic form validation rejects empty fields and formats exact WhatsApp URL when valid', () => {
-  const invalid = validateDiagnosticForm({ name: ' ', company: '', scope: 'Produto SaaS' });
+  const invalid = validateDiagnosticForm({ name: ' ', company: '', scope: 'Automação & CRM' });
   assert.equal(invalid.valid, false);
   assert.ok(invalid.errors.name);
   assert.ok(invalid.errors.company);
@@ -106,17 +106,17 @@ test('diagnostic form validation rejects empty fields and formats exact WhatsApp
   const valid = validateDiagnosticForm({
     name: 'Mariana Costa',
     company: 'Clínica Aurum',
-    scope: 'Produto SaaS',
+    scope: 'Automação & CRM',
   });
   assert.equal(valid.valid, true);
 
   const url = buildDiagnosticWhatsAppUrl({
     name: 'Mariana Costa',
     company: 'Clínica Aurum',
-    scope: 'Produto SaaS',
+    scope: 'Automação & CRM',
   });
   assert.ok(url.startsWith('https://wa.me/5511966524658?text='));
   assert.ok(decodeURIComponent(url).includes('Mariana Costa'));
   assert.ok(decodeURIComponent(url).includes('Clínica Aurum'));
-  assert.ok(decodeURIComponent(url).includes('Produto SaaS'));
+  assert.ok(decodeURIComponent(url).includes('Automação & CRM'));
 });

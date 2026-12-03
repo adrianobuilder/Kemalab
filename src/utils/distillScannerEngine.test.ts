@@ -5,7 +5,9 @@ import {
   DISSOLVE_PALETTE,
   distillHash,
   wrapCardX,
+  computeScannerLineX,
   computeInitialBeltOffset,
+  computeBeltOffsetForCard,
   computeBeltStep,
   computeCardSlice,
   computePixelDissolveProbability,
@@ -26,7 +28,7 @@ test('distillHash is deterministic and strictly bounded in [0, 1)', () => {
 
 test('wrapCardX wraps cards seamlessly around the full conveyor period', () => {
   const span = 730;
-  const count = 6;
+  const count = DISTILL_TESTIMONIAL_CARDS.length;
   const initialOff = computeInitialBeltOffset(1440, 662);
   const x0 = wrapCardX(initialOff, 0, span, count);
   assert.ok(x0 > 0 && x0 < 720, 'Card 0 starts partially past the center scanner line');
@@ -34,6 +36,45 @@ test('wrapCardX wraps cards seamlessly around the full conveyor period', () => {
   // Moving far left wraps back around to the right side cleanly
   const wrapped = wrapCardX(initialOff - span * count, 0, span, count);
   assert.ok(Math.abs(wrapped - x0) < 0.001);
+});
+
+test('computeBeltOffsetForCard positions any target card cleanly on the scanner sweet spot', () => {
+  const span = 730;
+  const count = DISTILL_TESTIMONIAL_CARDS.length;
+  const targetIdx = 6;
+  const targetOff = computeBeltOffsetForCard(targetIdx, 1440, 662, span);
+  const x = wrapCardX(targetOff, targetIdx, span, count);
+  const slice = computeCardSlice(x, 662, 720);
+  assert.equal(slice.cut, 0);
+  assert.equal(slice.isCrossing, false);
+  assert.ok(x > 720 && x < 760);
+});
+
+test('responsive scanner framing keeps focused cards unobstructed inside phone and tablet viewports', () => {
+  const count = DISTILL_TESTIMONIAL_CARDS.length;
+
+  // Small phone (360px, card 310px wide)
+  const phoneLine = computeScannerLineX(360);
+  assert.equal(phoneLine, 29);
+  const phoneSpan = 310 + 25.2;
+  const phoneOff = computeBeltOffsetForCard(3, 360, 310, phoneSpan);
+  const phoneX = wrapCardX(phoneOff, 3, phoneSpan, count);
+  assert.ok(phoneX > phoneLine, 'Phone card starts right of scanner beam');
+  assert.ok(phoneX + 310 <= 360, 'Phone card fits completely inside 360px viewport');
+  assert.equal(computeCardSlice(phoneX, 310, phoneLine).cut, 0);
+
+  // Tablet portrait (768px, card 522px wide)
+  const tabletLine = computeScannerLineX(768);
+  assert.equal(tabletLine, 154);
+  const tabletSpan = 522 + 42.24;
+  const tabletOff = computeBeltOffsetForCard(5, 768, 522, tabletSpan);
+  const tabletX = wrapCardX(tabletOff, 5, tabletSpan, count);
+  assert.ok(tabletX > tabletLine, 'Tablet card starts right of scanner beam');
+  assert.ok(tabletX + 522 <= 768, 'Tablet card fits completely inside 768px viewport');
+  assert.equal(computeCardSlice(tabletX, 522, tabletLine).cut, 0);
+
+  // Desktop (>1024px) stays centered at 50%
+  assert.equal(computeScannerLineX(1440), 720);
 });
 
 test('computeBeltStep slows down on hover and halts auto-drift under reduced motion', () => {
@@ -101,11 +142,20 @@ test('pixel dissolve probability and white-hot edge palette match Distill curve'
   assert.equal(deepColor, DISSOLVE_PALETTE[0]);
 });
 
-test('counter formatter uses true Unicode minus and computes exact card reduction percent', () => {
+test('counter formatter uses true Unicode minus and verifies all 8 attributable testimonials', () => {
   assert.equal(formatSavedCounter(48193), '\u221248,193');
   assert.equal(formatSavedCounter(0), '\u22120');
 
-  assert.equal(DISTILL_TESTIMONIAL_CARDS.length, 6);
+  assert.equal(DISTILL_TESTIMONIAL_CARDS.length, 8);
   const first = DISTILL_TESTIMONIAL_CARDS[0];
   assert.equal(computeSavedPercent(first.originalTokens, first.distilledTokens), 91);
+
+  for (const card of DISTILL_TESTIMONIAL_CARDS) {
+    assert.ok(card.author.trim().length > 3);
+    assert.ok(card.role.trim().length > 2);
+    assert.ok(card.company.trim().length > 2);
+    assert.ok(card.quote.trim().length > 40);
+    assert.ok(card.outcome.trim().length > 10);
+    assert.ok(card.originalTokens > card.distilledTokens);
+  }
 });

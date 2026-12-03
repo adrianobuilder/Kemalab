@@ -35,5 +35,10 @@ export function CustomCursor() {
     };
   }, []);
 
-  return <div id="cursor" ref={cursorRef} aria-hidden="true" />;
+  return (
+    <div id="cursor" ref={cursorRef} aria-hidden="true">
+      <span className="cursor-dot" />
+      <span className="cursor-ring" />
+    </div>
+  );
 }

@@ -1,17 +1,22 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import studioArtImg from '../assets/images/studio_art_direction_1795997847489.jpg';
+import studioGrowthImg from '../assets/images/studio_growth_systems_1795997848043.jpg';
 import {
   DISTILL_MEDIA,
   DISTILL_TESTIMONIAL_CARDS,
   DISSOLVE_PALETTE,
+  computeBeltOffsetForCard,
   computeBeltStep,
   computeCardSlice,
   computeInitialBeltOffset,
   computePixelDissolveProbability,
   computeSavedPercent,
+  computeScannerLineX,
   distillHash,
   formatSavedCounter,
   pickDissolvePaletteColor,
   wrapCardX,
+  type DistillCardKind,
   type DistillTestimonialCard,
 } from '../utils/distillScannerEngine';
 
@@ -25,269 +30,48 @@ interface Spark {
   life: number;
 }
 
-function CardBrandLogo({ dark = false }: { dark?: boolean }) {
-  return (
-    <svg
-      className="distill-k-mark"
-      viewBox="0 0 54 42"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 38L20 8L36 38"
-        stroke={dark ? '#121A2A' : 'currentColor'}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M21 38L35 12L50 38"
-        stroke={dark ? '#121A2A' : 'currentColor'}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CardHeader({
-  card,
-  darkInk = false,
-  brownInk = false,
-}: {
-  card: DistillTestimonialCard;
-  darkInk?: boolean;
-  brownInk?: boolean;
-}) {
-  return (
-    <div
-      className={`distill-k-nav ${darkInk ? 'is-dark-ink' : ''} ${
-        brownInk ? 'is-brown-ink' : ''
-      }`}
-    >
-      <div className="distill-k-brand">
-        <CardBrandLogo dark={darkInk} />
-        <span>{card.brand}</span>
-      </div>
-      <div className="distill-k-menu" aria-hidden="true">
-        {card.navItems.map((item, idx) => (
-          <span
-            key={item}
-            className={card.activeNavIndex === idx ? 'is-ringed' : undefined}
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+const CARD_BACKDROP_MAP: Record<DistillCardKind, string> = {
+  home: DISTILL_MEDIA.dunes,
+  price: DISTILL_MEDIA.foundry,
+  case: DISTILL_MEDIA.mineral,
+  vision: DISTILL_MEDIA.mesa,
+  alloy: DISTILL_MEDIA.fire,
+  journal: DISTILL_MEDIA.saltflat,
+  ledger: studioGrowthImg,
+  atelier: studioArtImg,
+};
 
 function DistillCardFace({ card }: { card: DistillTestimonialCard }) {
-  switch (card.id) {
-    case 'home':
-      return (
-        <div
-          className="distill-card-inner distill-card-home"
-          style={{ backgroundImage: `url(${DISTILL_MEDIA.dunes})` }}
-        >
-          <div className="distill-home-veil" aria-hidden="true" />
-          <CardHeader card={card} />
-          <div className="distill-home-bottom">
-            <div className="distill-home-stats">
-              <div className="distill-home-stat">
-                <strong>3,4×</strong>
-                <span>mais agendamentos</span>
-              </div>
-              <div className="distill-home-divider" aria-hidden="true" />
-              <div className="distill-home-stat">
-                <strong>60d</strong>
-                <span>payback direto</span>
-              </div>
-            </div>
-            <div className="distill-home-quote">
-              <p>
-                “A KemaLab refez toda a narrativa visual e conectou o agendamento
-                direto ao WhatsApp.”
-              </p>
-              <span>Dr. Henrique Valente · Sócio-Diretor</span>
-            </div>
-          </div>
-        </div>
-      );
+  const backdropUrl = CARD_BACKDROP_MAP[card.id];
 
-    case 'price':
-      return (
-        <div className="distill-card-inner distill-card-price">
-          <CardHeader card={card} brownInk />
-          <div className="distill-price-hero">
-            <span className="distill-price-plus">+</span>68%
-          </div>
-          <div className="distill-price-sub">RETENÇÃO ATIVA · 90 DIAS</div>
-          <div className="distill-price-plans">
-            <div className="distill-price-row">
-              <span>Autor</span>
-              <strong>Rafael Mendes, CEO</strong>
-            </div>
-            <div className="distill-price-row">
-              <span>Arquitetura</span>
-              <strong>React + Supabase</strong>
-            </div>
-            <div className="distill-price-row">
-              <span>Recorrência</span>
-              <strong>100% em produção</strong>
-            </div>
-          </div>
-          <div className="distill-price-quote-pill">
-            “Painel web e app do aluno rodando liso.”
-          </div>
-        </div>
-      );
-
-    case 'case':
-      return (
-        <div className="distill-card-inner distill-card-case">
-          <div
-            className="distill-case-bg"
-            style={{ backgroundImage: `url(${DISTILL_MEDIA.mineral})` }}
-            aria-hidden="true"
-          />
-          <div className="distill-case-veil" aria-hidden="true" />
-          <CardHeader card={card} />
-          <div className="distill-case-kicker">
-            DEPOIMENTO · CAMILA FERRAZ · ARQUITETA TITULAR
-          </div>
-          <h3 className="distill-case-title">
-            “A precisão estética colocou nosso escritório no mesmo patamar dos
-            grandes estúdios internacionais.”
-          </h3>
-          <div className="distill-case-stats">
-            <div>
-              <strong>99</strong>
-              <span>Core Web Vitals</span>
-            </div>
-            <div>
-              <strong>2,2×</strong>
-              <span>propostas B2B</span>
-            </div>
-            <div>
-              <strong>0,6s</strong>
-              <span>abertura global</span>
-            </div>
-          </div>
-        </div>
-      );
-
-    case 'vision':
-      return (
-        <div className="distill-card-inner distill-card-vision">
-          <CardHeader card={card} />
-          <div className="distill-vision-row">
-            <div
-              className="distill-vision-tile"
-              style={{ backgroundImage: `url(${DISTILL_MEDIA.foundry})` }}
-              aria-hidden="true"
-            />
-            <div
-              className="distill-vision-tile"
-              style={{ backgroundImage: `url(${DISTILL_MEDIA.mesa})` }}
-              aria-hidden="true"
-            />
-            <blockquote className="distill-vision-quote">
-              “Nossa operação responde em segundos:{' '}
-              <em>nenhum lead esfria fora do horário.</em>”
-            </blockquote>
-          </div>
-          <div className="distill-vision-footer">
-            <span>
-              Lucas Peixoto · Diretor Comercial
-              <br />
-              VeloFlow B2B · São Paulo
-            </span>
-            <span>n8n + WhatsApp · &lt; 8s</span>
-          </div>
-        </div>
-      );
-
-    case 'alloy':
-      return (
-        <div className="distill-card-inner distill-card-alloy">
-          <div
-            className="distill-alloy-bg"
-            style={{ backgroundImage: `url(${DISTILL_MEDIA.fire})` }}
-            aria-hidden="true"
-          />
-          <div className="distill-alloy-veil" aria-hidden="true" />
-          <CardHeader card={card} />
-          <div className="distill-alloy-bottom">
-            <div className="distill-alloy-headline">
-              Autoridade
-              <br />
-              <em>imediata.</em>
-            </div>
-            <div className="distill-alloy-specs">
-              <div>
-                <span>Sócio</span>
-                <strong>Eduardo Prado</strong>
-              </div>
-              <div>
-                <span>Conversão</span>
-                <strong>+185% reuniões</strong>
-              </div>
-              <div>
-                <span>Entrega</span>
-                <strong>10 dias úteis ↗</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-
-    case 'journal':
-      return (
-        <div className="distill-card-inner distill-card-journal">
-          <CardHeader card={card} darkInk />
-          <div className="distill-journal-title">
-            Nordic Derma
-            <br />
-            <em>do anonimato à agenda cheia</em>
-          </div>
-          <div className="distill-journal-posts">
-            <div className="distill-journal-post">
-              <div
-                className="distill-journal-thumb"
-                style={{ backgroundImage: `url(${DISTILL_MEDIA.saltflat})` }}
-                aria-hidden="true"
-              />
-              <span>ANTES</span>
-              <strong>Site genérico sem presença no Google</strong>
-            </div>
-            <div className="distill-journal-post">
-              <div
-                className="distill-journal-thumb"
-                style={{ backgroundImage: `url(${DISTILL_MEDIA.mesa})` }}
-                aria-hidden="true"
-              />
-              <span>ENTREGA</span>
-              <strong>Flagship editorial + WhatsApp IA</strong>
-            </div>
-            <div className="distill-journal-post">
-              <div
-                className="distill-journal-thumb"
-                style={{ backgroundImage: `url(${DISTILL_MEDIA.dunes})` }}
-                aria-hidden="true"
-              />
-              <span>DRA. SOFIA ALENCAR</span>
-              <strong>+3,1× consultas particulares</strong>
-            </div>
-          </div>
-        </div>
-      );
-  }
+  return (
+    <figure className="distill-card-inner distill-photo-card">
+      <div
+        className={`distill-photo-bg ${
+          card.id === 'alloy' ? 'is-warm-toned' : ''
+        }`}
+        style={{ backgroundImage: `url(${backdropUrl})` }}
+        aria-hidden="true"
+      />
+      <div className="distill-photo-scrim" aria-hidden="true" />
+      <div className="distill-photo-content">
+        <blockquote className="distill-photo-quote">“{card.quote}”</blockquote>
+        <figcaption className="distill-photo-author">
+          <strong>{card.author}</strong>
+          <span>
+            {card.role} · {card.company}
+          </span>
+        </figcaption>
+      </div>
+    </figure>
+  );
 }
 
-export function TestimonialsDistillScanner() {
+export function TestimonialsDistillScanner({
+  reducedMotion = false,
+}: {
+  reducedMotion?: boolean;
+}) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const beltRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -295,6 +79,11 @@ export function TestimonialsDistillScanner() {
   const codeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const counterNumRef = useRef<HTMLSpanElement | null>(null);
   const counterPctRef = useRef<HTMLSpanElement | null>(null);
+  const focusCardRef = useRef<((index: number) => void) | null>(null);
+  const reducedMotionRef = useRef(reducedMotion);
+  reducedMotionRef.current = reducedMotion;
+
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -304,9 +93,10 @@ export function TestimonialsDistillScanner() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const getReducedMotion = () =>
+      reducedMotionRef.current ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     let viewportW = stage.clientWidth || window.innerWidth;
     let cw = 662;
@@ -317,14 +107,19 @@ export function TestimonialsDistillScanner() {
     let beltH = ch + 140;
 
     let off = 0;
-    let vel = prefersReducedMotion ? 0 : -0.075 * viewportW;
+    let vel = getReducedMotion() ? 0 : -0.075 * viewportW;
     let hover = 0;
     let isHovered = false;
     let isDragging = false;
     let pointerId: number | null = null;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let gestureLock: 'none' | 'horizontal' | 'vertical' = 'none';
     let lastClientX = 0;
     let lastPointerTime = 0;
     let inView = true;
+    let targetGlideOff: number | null = null;
+    let holdTimer = 0;
 
     let activeCardIndex = 0;
     let shownSaved = 0;
@@ -340,9 +135,10 @@ export function TestimonialsDistillScanner() {
           ch = rect.height;
         }
       }
-      const isMobile = viewportW <= 767;
-      gap = viewportW * (isMobile ? 0.07 : 0.0475);
-      lineX = viewportW / 2;
+      const gapRatio =
+        viewportW <= 767 ? 0.07 : viewportW <= 1024 ? 0.055 : 0.0475;
+      gap = viewportW * gapRatio;
+      lineX = computeScannerLineX(viewportW);
       beltH = belt.clientHeight || ch + 140;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -352,7 +148,7 @@ export function TestimonialsDistillScanner() {
 
       if (resetOffset) {
         off = computeInitialBeltOffset(viewportW, cw);
-        vel = prefersReducedMotion ? 0 : -0.075 * viewportW;
+        vel = getReducedMotion() ? 0 : -0.075 * viewportW;
       }
     };
 
@@ -366,7 +162,7 @@ export function TestimonialsDistillScanner() {
       ctx.clearRect(0, 0, viewportW, beltH);
       const cardTop = 70;
       const count = DISTILL_TESTIMONIAL_CARDS.length;
-      const dissolveRadius = 0.3 * cw;
+      const dissolveRadius = 0.24 * cw;
       const totalRows = Math.ceil(ch / 3);
       const twinkleTick = Math.floor(elapsedSeconds * 9) + 97;
 
@@ -375,12 +171,12 @@ export function TestimonialsDistillScanner() {
         const slice = computeCardSlice(x, cw, lineX);
         if (slice.cut <= 0 || !slice.rightEdgePastLine) continue;
 
-        // 1. Orange haze spilling onto the card side
-        const hazeW = Math.min(150, x + cw - lineX);
+        // 1. Warm champagne-gold haze spilling onto the card side
+        const hazeW = Math.min(130, x + cw - lineX);
         if (hazeW > 0) {
-          const grad = ctx.createLinearGradient(lineX, 0, lineX + 150, 0);
-          grad.addColorStop(0, 'rgba(255, 96, 40, 0.42)');
-          grad.addColorStop(1, 'rgba(255, 96, 40, 0)');
+          const grad = ctx.createLinearGradient(lineX, 0, lineX + 130, 0);
+          grad.addColorStop(0, 'rgba(201, 165, 114, 0.34)');
+          grad.addColorStop(1, 'rgba(201, 165, 114, 0)');
           ctx.fillStyle = grad;
           ctx.fillRect(lineX, cardTop, hazeW, ch);
         }
@@ -410,15 +206,15 @@ export function TestimonialsDistillScanner() {
             const h1 = distillHash(gx, row, i);
             if (h1 >= threshold) continue;
 
-            if (!prefersReducedMotion) {
+            if (!getReducedMotion()) {
               const blink = distillHash(gx, row, twinkleTick);
               if (blink < 0.22) continue;
             }
 
             const h2 = distillHash(row, gx, i + 31);
             const size = 1.1 + h2 * 1.7;
-            const jitterX = prefersReducedMotion ? 0 : (h1 - 0.5) * 1.6;
-            const jitterY = prefersReducedMotion ? 0 : (h2 - 0.5) * 1.6;
+            const jitterX = getReducedMotion() ? 0 : (h1 - 0.5) * 1.6;
+            const jitterY = getReducedMotion() ? 0 : (h2 - 0.5) * 1.6;
 
             ctx.fillStyle = pickDissolvePaletteColor(dist, h2);
             ctx.fillRect(sx + jitterX, cardTop + row * 3 + jitterY, size, size);
@@ -426,11 +222,11 @@ export function TestimonialsDistillScanner() {
         }
 
         // 3. Free embers drifting over the code side
-        if (!prefersReducedMotion) {
+        if (!getReducedMotion()) {
           for (let s = 0; s < 3; s++) {
             if (Math.random() < 0.7 && sparks.length < 180) {
               sparks.push({
-                x: lineX + Math.random() * 30,
+                x: lineX + Math.random() * 28,
                 y: cardTop - 10 + Math.random() * (ch + 20),
                 vx: -30 + Math.random() * 70 + vel * 0.6,
                 vy: (Math.random() - 0.5) * 50,
@@ -446,7 +242,7 @@ export function TestimonialsDistillScanner() {
         }
       }
 
-      if (!prefersReducedMotion && sparks.length > 0) {
+      if (!getReducedMotion() && sparks.length > 0) {
         const nextSparks: Spark[] = [];
         for (let i = 0; i < sparks.length; i++) {
           const sp = sparks[i];
@@ -465,19 +261,37 @@ export function TestimonialsDistillScanner() {
     };
 
     const renderFrame = (dt: number, elapsedSeconds: number) => {
-      const nextMotion = computeBeltStep(
-        { off, vel, hover },
-        {
-          dt,
-          viewportWidth: viewportW,
-          isHovered,
-          isDragging,
-          reducedMotion: prefersReducedMotion,
-        },
-      );
-      off = nextMotion.off;
-      vel = nextMotion.vel;
-      hover = nextMotion.hover;
+      const reduced = getReducedMotion();
+      if (targetGlideOff !== null && !isDragging) {
+        const delta = targetGlideOff - off;
+        if (reduced || Math.abs(delta) < 0.75) {
+          off = targetGlideOff;
+          targetGlideOff = null;
+          vel = 0;
+          holdTimer = reduced ? 0 : 4.5;
+        } else {
+          const step = delta * Math.min(1, dt * 8.5);
+          off += step;
+          vel = step / Math.max(dt, 0.008);
+        }
+      } else if (holdTimer > 0 && !isDragging) {
+        holdTimer = Math.max(0, holdTimer - dt);
+        vel = 0;
+      } else {
+        const nextMotion = computeBeltStep(
+          { off, vel, hover },
+          {
+            dt,
+            viewportWidth: viewportW,
+            isHovered,
+            isDragging,
+            reducedMotion: reduced,
+          },
+        );
+        off = nextMotion.off;
+        vel = nextMotion.vel;
+        hover = nextMotion.hover;
+      }
 
       const span = cw + gap;
       const count = DISTILL_TESTIMONIAL_CARDS.length;
@@ -497,7 +311,7 @@ export function TestimonialsDistillScanner() {
           cardEl.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
           if (slice.cut > 0) {
             const cutPx = slice.cut.toFixed(2);
-            const fadeEnd = (slice.cut + 26).toFixed(2);
+            const fadeEnd = (slice.cut + 22).toFixed(2);
             cardEl.style.clipPath = `inset(0 0 0 ${cutPx}px round 0 ${radiusCss} ${radiusCss} 0)`;
             const maskStr = `linear-gradient(90deg, transparent ${cutPx}px, #000 ${fadeEnd}px)`;
             cardEl.style.maskImage = maskStr;
@@ -527,15 +341,20 @@ export function TestimonialsDistillScanner() {
         }
       }
 
-      // Counter badge update
-      if (crossingIndex >= 0) {
+      // Counter badge + active rail index update (only triggers React state on index change;
+      // preserve user-selected card index while gliding to or holding a focused card)
+      const isHoldingSelection = targetGlideOff !== null || holdTimer > 0;
+      if (crossingIndex >= 0 && !isHoldingSelection) {
         const cardData = DISTILL_TESTIMONIAL_CARDS[crossingIndex];
         const savedTotal = cardData.originalTokens - cardData.distilledTokens;
-        const targetSaved = Math.round(savedTotal * crossingProgress);
+        const targetSaved = Math.round(
+          savedTotal * Math.max(0.18, crossingProgress),
+        );
 
         if (crossingIndex !== activeCardIndex) {
           activeCardIndex = crossingIndex;
           shownSaved = targetSaved;
+          setActiveIndex(crossingIndex);
           if (counterPctRef.current) {
             counterPctRef.current.textContent = `${computeSavedPercent(
               cardData.originalTokens,
@@ -583,19 +402,70 @@ export function TestimonialsDistillScanner() {
 
     const onResize = () => measure(false);
 
-    const onPointerEnter = () => {
+    const onPointerEnter = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       isHovered = true;
     };
-    const onPointerLeave = () => {
+    const onPointerLeave = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       isHovered = false;
+    };
+
+    focusCardRef.current = (index: number) => {
+      const span = cw + gap;
+      const period = span * DISTILL_TESTIMONIAL_CARDS.length;
+      const rawTarget = computeBeltOffsetForCard(index, viewportW, cw, span);
+      holdTimer = 0;
+      activeCardIndex = index;
+      const cardData = DISTILL_TESTIMONIAL_CARDS[index];
+      if (cardData) {
+        const saved = cardData.originalTokens - cardData.distilledTokens;
+        shownSaved = saved;
+        if (counterNumRef.current) {
+          counterNumRef.current.textContent = formatSavedCounter(saved);
+        }
+        if (counterPctRef.current) {
+          counterPctRef.current.textContent = `${computeSavedPercent(
+            cardData.originalTokens,
+            cardData.distilledTokens,
+          )}% menos`;
+        }
+      }
+      if (period > 0) {
+        const diff =
+          ((((rawTarget - off) % period) + period * 1.5) % period) -
+          period * 0.5;
+        targetGlideOff = off + diff;
+      } else {
+        targetGlideOff = rawTarget;
+      }
+      if (getReducedMotion()) {
+        off = targetGlideOff;
+        targetGlideOff = null;
+        vel = 0;
+        renderFrame(0.016, performance.now() / 1000);
+      }
     };
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      isDragging = true;
       pointerId = e.pointerId;
+      pointerStartX = e.clientX;
+      pointerStartY = e.clientY;
       lastClientX = e.clientX;
       lastPointerTime = performance.now();
+
+      if (e.pointerType === 'touch') {
+        // Defer drag lock until horizontal intent is confirmed so vertical page scroll stays native
+        gestureLock = 'none';
+        isDragging = false;
+        return;
+      }
+
+      gestureLock = 'horizontal';
+      targetGlideOff = null;
+      holdTimer = 0;
+      isDragging = true;
       belt.classList.add('is-grabbing');
       try {
         belt.setPointerCapture(e.pointerId);
@@ -605,7 +475,32 @@ export function TestimonialsDistillScanner() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!isDragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+      if (pointerId === null || e.pointerId !== pointerId) {
+        return;
+      }
+      if (gestureLock === 'vertical') return;
+
+      if (gestureLock === 'none') {
+        const totalDx = Math.abs(e.clientX - pointerStartX);
+        const totalDy = Math.abs(e.clientY - pointerStartY);
+        if (totalDx < 6 && totalDy < 6) return;
+        if (totalDy > totalDx) {
+          gestureLock = 'vertical';
+          return;
+        }
+        gestureLock = 'horizontal';
+        targetGlideOff = null;
+        holdTimer = 0;
+        isDragging = true;
+        belt.classList.add('is-grabbing');
+        try {
+          belt.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture failure
+        }
+      }
+
+      if (!isDragging) return;
       const now = performance.now();
       const dx = e.clientX - lastClientX;
       const dtMs = Math.max(8, now - lastPointerTime);
@@ -614,28 +509,32 @@ export function TestimonialsDistillScanner() {
       vel = instVel * 0.8 + vel * 0.2;
       lastClientX = e.clientX;
       lastPointerTime = now;
-      if (prefersReducedMotion) {
+      if (getReducedMotion()) {
         renderFrame(0.016, now / 1000);
       }
     };
 
     const endDrag = (e: PointerEvent) => {
-      if (!isDragging) return;
+      if (pointerId !== null && e.pointerId !== pointerId) return;
+      const wasDragging = isDragging;
       isDragging = false;
+      gestureLock = 'none';
       belt.classList.remove('is-grabbing');
-      if (pointerId !== null) {
+      if (pointerId !== null && wasDragging) {
         try {
           belt.releasePointerCapture(e.pointerId);
         } catch {
           // Ignore
         }
-        pointerId = null;
       }
+      pointerId = null;
     };
 
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         e.preventDefault();
+        targetGlideOff = null;
+        holdTimer = 0;
         vel += -e.deltaX * 6;
       }
     };
@@ -643,14 +542,18 @@ export function TestimonialsDistillScanner() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
+        targetGlideOff = null;
+        holdTimer = 0;
         off += 120;
         vel = 260;
-        if (prefersReducedMotion) renderFrame(0.016, performance.now() / 1000);
+        if (getReducedMotion()) renderFrame(0.016, performance.now() / 1000);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
+        targetGlideOff = null;
+        holdTimer = 0;
         off -= 120;
         vel = -260;
-        if (prefersReducedMotion) renderFrame(0.016, performance.now() / 1000);
+        if (getReducedMotion()) renderFrame(0.016, performance.now() / 1000);
       }
     };
 
@@ -665,6 +568,7 @@ export function TestimonialsDistillScanner() {
     belt.addEventListener('keydown', onKeyDown);
 
     return () => {
+      focusCardRef.current = null;
       window.cancelAnimationFrame(rafId);
       io.disconnect();
       window.removeEventListener('resize', onResize);
@@ -679,12 +583,15 @@ export function TestimonialsDistillScanner() {
     };
   }, []);
 
-  const handleJumpToDiagnostic = () => {
-    const el = document.getElementById('diagnostico');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleSelectCard = (index: number) => {
+    const total = DISTILL_TESTIMONIAL_CARDS.length;
+    const normalized = ((index % total) + total) % total;
+    setActiveIndex(normalized);
+    focusCardRef.current?.(normalized);
   };
+
+  const activeCard =
+    DISTILL_TESTIMONIAL_CARDS[activeIndex] ?? DISTILL_TESTIMONIAL_CARDS[0];
 
   return (
     <div
@@ -692,33 +599,17 @@ export function TestimonialsDistillScanner() {
       ref={stageRef}
       className="distill-testimonials-stage"
       data-testid="distill-testimonials-stage"
-      aria-label="Depoimentos de clientes em produção com scanner comparativo"
+      aria-label="Depoimentos de clientes com scanner comparativo"
     >
-      {/* Top two-column Distill editorial header */}
+      {/* Editorial header */}
       <div className="distill-hero-grid">
         <div className="distill-hero-left">
-          <div className="distill-eyebrow">03 · DEPOIMENTOS EM PRODUÇÃO</div>
+          <div className="distill-eyebrow">03 · DEPOIMENTOS</div>
           <h2 className="distill-headline">
             Feito para pessoas.
             <br />
             <em>Validado em receita.</em>
           </h2>
-        </div>
-
-        <div className="distill-hero-right">
-          <p className="distill-paragraph">
-            Cada projeto da KemaLab une direção de arte autoral a código
-            enxuto e orientado à conversão — sem peso morto. Passe o cursor ou
-            arraste a esteira para reconstruir cada entrega e ler o relato real
-            de quem já opera em produção.
-          </p>
-          <button
-            type="button"
-            className="distill-cta-btn"
-            onClick={handleJumpToDiagnostic}
-          >
-            Solicitar diagnóstico
-          </button>
         </div>
       </div>
 
@@ -735,19 +626,19 @@ export function TestimonialsDistillScanner() {
         </div>
       </div>
 
-      {/* Glowing vertical orange scanner line at exact horizontal center */}
+      {/* Glowing vertical champagne-gold scanner line at exact horizontal center */}
       <div className="distill-scan" aria-hidden="true">
         <i />
         <b />
       </div>
 
-      {/* Interactive conveyor belt */}
+      {/* Interactive conveyor belt carrying all 8 testimonial cards */}
       <div
         ref={beltRef}
         className="distill-belt"
         tabIndex={0}
         role="region"
-        aria-label="Esteira interativa de depoimentos — arraste para a esquerda ou direita para inspecionar"
+        aria-label="Esteira interativa com 8 depoimentos — arraste para a esquerda ou direita para inspecionar"
         data-testid="distill-belt"
       >
         {/* Layer 1: Monospace HTML source revealed left of scanner */}
@@ -768,7 +659,7 @@ export function TestimonialsDistillScanner() {
           ))}
         </div>
 
-        {/* Layer 2: Visual website / testimonial cards right of scanner */}
+        {/* Layer 2: 8 pure photo + testimonial cards right of scanner */}
         <div className="distill-cards">
           {DISTILL_TESTIMONIAL_CARDS.map((card, index) => (
             <div
@@ -777,7 +668,7 @@ export function TestimonialsDistillScanner() {
                 cardRefs.current[index] = el;
               }}
               className="distill-card"
-              aria-label={`Depoimento de ${card.author}, ${card.role} na ${card.company}`}
+              aria-label={`Depoimento ${card.index} de 08: ${card.author}, ${card.role} na ${card.company}`}
             >
               <DistillCardFace card={card} />
             </div>
@@ -786,6 +677,65 @@ export function TestimonialsDistillScanner() {
 
         {/* Layer 3: Real-time 2D canvas haze, dithered pixel dissolve, and sparks */}
         <canvas ref={canvasRef} className="distill-fx" aria-hidden="true" />
+      </div>
+
+      {/* Compact inline 8-card selector rail inside section 03 */}
+      <div
+        className="distill-rail"
+        data-testid="distill-rail"
+        aria-label="Navegação entre os 8 depoimentos da esteira"
+      >
+        <div className="distill-rail-caption">
+          <span className="distill-rail-count">{activeCard.index} / 08</span>
+          <span className="distill-rail-sep" aria-hidden="true">
+            ·
+          </span>
+          <strong className="distill-rail-brand">{activeCard.company}</strong>
+          <span className="distill-rail-author">— {activeCard.author}</span>
+        </div>
+
+        <div className="distill-rail-controls">
+          <button
+            type="button"
+            className="distill-rail-arrow"
+            aria-label="Depoimento anterior"
+            onClick={() => handleSelectCard(activeIndex - 1)}
+          >
+            ←
+          </button>
+
+          <div
+            className="distill-rail-indices"
+            role="tablist"
+            aria-label="Selecionar card de depoimento"
+          >
+            {DISTILL_TESTIMONIAL_CARDS.map((card, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`Ver depoimento ${card.index}: ${card.author}, ${card.company}`}
+                  className={`distill-rail-idx ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => handleSelectCard(idx)}
+                >
+                  {card.index}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="distill-rail-arrow"
+            aria-label="Próximo depoimento"
+            onClick={() => handleSelectCard(activeIndex + 1)}
+          >
+            →
+          </button>
+        </div>
       </div>
     </div>
   );

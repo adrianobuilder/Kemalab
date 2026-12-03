@@ -4,10 +4,8 @@
  */
 
 export const EMBERS_ASSETS = {
-  heroPlate:
-    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85',
-  section2Plate:
-    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_af2262a5-c52c-472a-be3c-ccfbdf621c3a.png&w=1344&q=85',
+  heroPlate: '/assets/aistudio/kemalab-hero-plate_bcac03e4.jpg',
+  section2Plate: '/assets/aistudio/kemalab-s2-plate_e6d9708e.jpg',
   moundsCutout:
     'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85',
   cardArtSheet:
@@ -21,6 +19,41 @@ export const EMBERS_EASINGS = {
   COUT: 'cubic-bezier(0.33, 1, 0.68, 1)',
   CIN: 'cubic-bezier(0.32, 0, 0.67, 0)',
 } as const;
+
+export const MOBILE_VIEWPORT_MAX_WIDTH = 768;
+
+export const TRANSPARENT_PIXEL_DATA_URI =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+export interface HeroLazyMediaContext {
+  viewportWidth: number;
+  isCoarsePointer: boolean;
+  scrollY: number;
+  hasDetectedScrollFrame: boolean;
+}
+
+/**
+ * Identifies mobile viewports (narrow screens or coarse touch pointers)
+ * where deferred high-resolution hero assets wait for the first scroll frame.
+ */
+export function isMobileViewport(
+  viewportWidth: number,
+  isCoarsePointer: boolean
+): boolean {
+  return viewportWidth <= MOBILE_VIEWPORT_MAX_WIDTH || isCoarsePointer;
+}
+
+/**
+ * Pure gating decision for high-resolution secondary hero assets (Section 2 plate
+ * and showcase cards): eager on desktop, lazy on mobile until the first scroll
+ * frame is detected (or initial scrollY > 0).
+ */
+export function shouldLoadDeferredHeroMedia(ctx: HeroLazyMediaContext): boolean {
+  if (!isMobileViewport(ctx.viewportWidth, ctx.isCoarsePointer)) {
+    return true;
+  }
+  return ctx.hasDetectedScrollFrame || ctx.scrollY > 0;
+}
 
 /**
  * Non-linear staggered reveal delays (ms) for KEMALAB letters,

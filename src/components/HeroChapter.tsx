@@ -60,7 +60,7 @@ export function HeroChapter({
       <section id="hero-ui" ref={heroUiRef} aria-label="Apresentação Agência KemaLab">
         <div className="hero-editorial-band">
           <p className="hero-whisper-statement">
-            Sites, SaaS &amp; IA{' '}
+            Sites, Automação &amp; CRM{' '}
             <span className="hero-serif-accent">sob medida</span>
           </p>
 
@@ -78,7 +78,7 @@ export function HeroChapter({
         </div>
 
         <h1 id="giant-word" ref={giantWordRef} className="monumental-wordmark">
-          <span className="sr-only">Agência KemaLab — Sites, SaaS e Automação com IA</span>
+          <span className="sr-only">Agência KemaLab — Sites Institucionais, Landing Pages, Automação e CRM</span>
           <span className="giant-word-inner" aria-hidden="true">
             {MONUMENTAL_LETTERS.map((item, idx) => (
               <span

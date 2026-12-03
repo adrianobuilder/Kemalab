@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   PROCESS_PHASES,
   STUDIO_LEADERSHIP,
@@ -20,6 +21,11 @@ import {
   computeAtelierDeckTransforms,
   computeCronogramaRuler,
 } from '../utils/motionSitesSectionsEngine';
+import {
+  resolveIndicatorTransition,
+  resolveUiTransition,
+} from '../utils/motionTokens';
+import { EditorialReveal } from './EditorialReveal';
 
 interface ProcessStudioSectionProps {
   reducedMotion: boolean;
@@ -290,12 +296,13 @@ export function ProcessStudioSection({
           <div className="lumen-backdrop-ui" ref={backdropContentRef}>
             <div className="lumen-backdrop-meta">
               <span className="lumen-kicker">06 · Do Briefing ao Go-Live</span>
-              <span className="lumen-pill">4 FASES · SÃO PAULO</span>
+              <span className="lumen-meta-sep" aria-hidden="true">/</span>
+              <span className="lumen-meta-loc">4 fases · São Paulo</span>
             </div>
             <h2 className="lumen-backdrop-title">PROCESSO</h2>
             <p className="lumen-backdrop-lead">
-              Cada site, plataforma SaaS e automação nasce sob um método fechado,
-              transparente e previsível — sem improviso e sem retrabalho.
+              Cada site, landing page, automação e CRM nasce sob um método fechado,
+              transparente e previsível.
             </p>
             <span className="lumen-scroll-cue">Role para revelar o método ↓</span>
           </div>
@@ -322,12 +329,12 @@ export function ProcessStudioSection({
             </h2>
 
             <p className="lumen-panel-copy is-centered" ref={copyCenterElRef}>
-              Do diagnóstico comercial ao deploy em produção. Acompanhamento direto
-              com a liderança técnica e marcos verificáveis a cada semana.
+              Do diagnóstico à publicação. Acompanhamento direto e entregas
+              claras em cada etapa.
             </p>
             <p className="lumen-panel-copy is-left" ref={copyLeftElRef} aria-hidden="true">
-              Do diagnóstico comercial ao deploy em produção. Acompanhamento direto
-              com a liderança técnica e marcos verificáveis a cada semana.
+              Do diagnóstico à publicação. Acompanhamento direto e entregas
+              claras em cada etapa.
             </p>
 
             <button
@@ -368,30 +375,53 @@ export function ProcessStudioSection({
                 <span className="lumen-plus-circle" aria-hidden="true">+</span>
               </div>
 
-              <h3 className="lumen-dark-card-heading">{activePhase.title}</h3>
-              <p className="lumen-dark-card-body">{activePhase.summary}</p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activePhase.step}
+                  className="lumen-dark-card-copy"
+                  initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
+                  transition={resolveUiTransition('fast', reducedMotion)}
+                >
+                  <h3 className="lumen-dark-card-heading">{activePhase.title}</h3>
+                  <p className="lumen-dark-card-body">{activePhase.summary}</p>
+                </motion.div>
+              </AnimatePresence>
 
               <div className="lumen-dark-card-footer">
                 <div className="lumen-phase-tabs" role="tablist" aria-label="Alternar etapas do processo">
-                  {PROCESS_PHASES.map((phase, idx) => (
-                    <button
-                      key={phase.step}
-                      type="button"
-                      role="tab"
-                      aria-selected={selectedPhaseIdx === idx}
-                      className={`lumen-phase-tab${selectedPhaseIdx === idx ? ' is-active' : ''}`}
-                      onClick={() => setSelectedPhaseIdx(idx)}
-                    >
-                      {phase.step}
-                    </button>
-                  ))}
+                  {PROCESS_PHASES.map((phase, idx) => {
+                    const isSelected = selectedPhaseIdx === idx;
+                    return (
+                      <button
+                        key={phase.step}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        className={`lumen-phase-tab${isSelected ? ' is-active' : ''}`}
+                        onClick={() => setSelectedPhaseIdx(idx)}
+                      >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="lumen-phase-active-pill"
+                            className="lumen-phase-tab-bg"
+                            transition={resolveIndicatorTransition(reducedMotion)}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="lumen-phase-tab-label">{phase.step}</span>
+                      </button>
+                    );
+                  })}
                 </div>
                 <button
                   type="button"
                   className="lumen-dark-card-link"
                   onClick={() => onNavigate('#diagnostico')}
                 >
-                  Iniciar agora →
+                  <span>Iniciar agora</span>
+                  <span className="cta-arrow-glyph" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
@@ -400,16 +430,16 @@ export function ProcessStudioSection({
             <div className="lumen-tile lumen-tile-right" ref={tileRElRef}>
               <img
                 src={TILE_RIGHT_IMG}
-                alt="Engenharia React, Supabase e automação WhatsApp em produção"
+                alt="Desenvolvimento de sites, automação WhatsApp e CRM integrado"
                 className="lumen-tile-img"
               />
               <div className="lumen-tile-scrim">
                 <span className="lumen-tile-badge" aria-hidden="true">→</span>
                 <div className="lumen-tile-caption">
                   <span className="lumen-tile-kicker">03 — 04 · Dias 06 ao Go-Live</span>
-                  <h3 className="lumen-tile-heading">Engenharia, IA &amp; Escala</h3>
+                  <h3 className="lumen-tile-heading">Site, Automação &amp; CRM</h3>
                   <p className="lumen-tile-desc">
-                    React, Supabase, n8n/WhatsApp API e 30 dias de acompanhamento pós-lançamento.
+                    Páginas velozes, fluxos no WhatsApp/n8n, CRM integrado e 30 dias de suporte.
                   </p>
                 </div>
               </div>
@@ -487,7 +517,7 @@ function StudioAndTimelinePartB({
         data-testid="cronograma-monoliths"
       >
         <div className="editorial-container">
-          <div className="crono-header">
+          <EditorialReveal reducedMotion={reducedMotion} className="crono-header">
             <div>
               <span className="section-index-label is-gold">Cronograma &amp; Entregáveis</span>
               <h2 className="editorial-heading-light">
@@ -519,7 +549,7 @@ function StudioAndTimelinePartB({
                 </button>
               </div>
             </div>
-          </div>
+          </EditorialReveal>
 
           {/* 4 Expanding Architectural Obsidian Monoliths */}
           <div className="crono-monoliths-stage">
@@ -542,7 +572,13 @@ function StudioAndTimelinePartB({
                       />
                       <div className="crono-backdrop-scrim" aria-hidden="true" />
 
-                      <div className="crono-expanded-inner">
+                      <motion.div
+                        key={phase.step}
+                        className="crono-expanded-inner"
+                        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={resolveUiTransition('ui', reducedMotion)}
+                      >
                         <div className="crono-expanded-top">
                           <span className="crono-expanded-num">{phase.step}</span>
                           <span className="crono-expanded-window">{phase.timeframe}</span>
@@ -555,8 +591,11 @@ function StudioAndTimelinePartB({
                           <div className="crono-deliverables-block">
                             <span className="crono-sub-label">Entregáveis da fase</span>
                             <ul className="crono-deliverables-list">
-                              {phase.deliverables.map((item) => (
-                                <li key={item}>{item}</li>
+                              {phase.deliverables.map((item, dIdx) => (
+                                <li key={item}>
+                                  <span className="crono-deliverable-idx">0{dIdx + 1}</span>
+                                  <span>{item}</span>
+                                </li>
                               ))}
                             </ul>
                           </div>
@@ -572,10 +611,11 @@ function StudioAndTimelinePartB({
                             className="crono-cta-link"
                             onClick={() => onNavigate('#diagnostico')}
                           >
-                            Iniciar etapa {phase.step} →
+                            <span>Iniciar etapa {phase.step}</span>
+                            <span className="cta-arrow-glyph" aria-hidden="true">→</span>
                           </button>
                         </div>
-                      </div>
+                      </motion.div>
                     </div>
                   ) : (
                     <button
@@ -595,14 +635,13 @@ function StudioAndTimelinePartB({
             })}
           </div>
 
-          {/* Day-Scale Architectural Gantt Ruler */}
+          {/* Day-Scale Architectural Gantt Ruler (GPU-composited transform bar) */}
           <div className="crono-ruler" aria-label="Linha temporal em dias do projeto">
             <div className="crono-ruler-track" aria-hidden="true">
               <div
                 className="crono-ruler-active-span"
                 style={{
-                  left: `${rulerSpan.startPct}%`,
-                  width: `${rulerSpan.widthPct}%`,
+                  transform: `translate3d(${rulerSpan.startPct}%, 0, 0) scaleX(${(rulerSpan.widthPct / 100).toFixed(4)})`,
                 }}
               />
             </div>
@@ -635,7 +674,7 @@ function StudioAndTimelinePartB({
         data-testid="studio-atelier-section"
       >
         <div className="editorial-container">
-          <div className="atelier-top-bar">
+          <EditorialReveal reducedMotion={reducedMotion} className="atelier-top-bar">
             <div className="atelier-heading-col">
               <span className="section-index-label">07 · O Estúdio</span>
               <h2 className="atelier-display-heading">
@@ -656,7 +695,7 @@ function StudioAndTimelinePartB({
                 Operação direta para todo o Brasil e clientes internacionais
               </p>
             </div>
-          </div>
+          </EditorialReveal>
 
           <div className="atelier-stage-grid">
             {/* Left: Interactive 3D Physical Studio Photo Plate Stack */}
@@ -736,10 +775,9 @@ function StudioAndTimelinePartB({
             {/* Right: Crisp Manifesto Statement + Synced Leadership & Nuclei Dossier */}
             <div className="atelier-dossier-col">
               <p className="atelier-lead-statement">
-                A Agência KemaLab nasceu em São Paulo para unir o que normalmente vive separado:
-                direção de arte digna de premiação internacional e engenharia de software orientada
-                a negócio. Atendemos empresas em todo o Brasil com operação enxuta, comunicação
-                direta e entrega em produção.
+                A Agência KemaLab nasceu em São Paulo para unir design editorial de alto padrão a
+                vendas previsíveis: sites institucionais, landing pages, automação no WhatsApp e CRM
+                integrado.
               </p>
 
               <div className="atelier-nuclei-header">
@@ -759,14 +797,24 @@ function StudioAndTimelinePartB({
                       onClick={() => setActiveLeaderIdx(idx)}
                       onMouseEnter={() => setActiveLeaderIdx(idx)}
                     >
-                      <div className="atelier-nucleus-top">
-                        <div className="atelier-nucleus-title-wrap">
-                          <span className="atelier-nucleus-idx">0{idx + 1}</span>
-                          <h3 className="atelier-nucleus-name">{leader.name}</h3>
+                      {isActive && (
+                        <motion.span
+                          layoutId="atelier-nucleus-active-bg"
+                          className="atelier-nucleus-active-bg"
+                          transition={resolveIndicatorTransition(reducedMotion)}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <div className="atelier-nucleus-content">
+                        <div className="atelier-nucleus-top">
+                          <div className="atelier-nucleus-title-wrap">
+                            <span className="atelier-nucleus-idx">0{idx + 1}</span>
+                            <h3 className="atelier-nucleus-name">{leader.name}</h3>
+                          </div>
+                          <span className="atelier-nucleus-role">{leader.role}</span>
                         </div>
-                        <span className="atelier-nucleus-role">{leader.role}</span>
+                        <p className="atelier-nucleus-focus">{leader.focus}</p>
                       </div>
-                      <p className="atelier-nucleus-focus">{leader.focus}</p>
                     </button>
                   );
                 })}
@@ -774,14 +822,15 @@ function StudioAndTimelinePartB({
 
               <div className="atelier-action-bar">
                 <span className="atelier-action-note">
-                  Contato direto com quem projeta e programa o seu produto
+                  Contato direto com quem projeta seu site, automação e CRM
                 </span>
                 <button
                   type="button"
                   className="atelier-primary-btn"
                   onClick={() => onNavigate('#diagnostico')}
                 >
-                  Falar com a liderança →
+                  <span>Falar com a liderança</span>
+                  <span className="cta-arrow-glyph" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>

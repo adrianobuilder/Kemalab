@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_CASES, type PortfolioCase } from '../data/kemalabData';
 import { clamp, stepCriticallyDampedSpring, type SpringState } from '../utils/choreography';
 import {
@@ -6,8 +6,10 @@ import {
   EMBERS_EASINGS,
   KEMALAB_LETTER_DELAYS,
   KEMALAB_WORD,
+  TRANSPARENT_PIXEL_DATA_URI,
   cleanMoundsImageToBlobUrl,
   computeEmbersDiveState,
+  shouldLoadDeferredHeroMedia,
 } from '../utils/embersEngine';
 
 interface EmbersHeroCinemaProps {
@@ -32,6 +34,27 @@ function cancelAllAnimations(el: HTMLElement | null): void {
   }
 }
 
+function readCurrentMediaContext(hasDetectedScrollFrame: boolean) {
+  if (typeof window === 'undefined') {
+    return {
+      viewportWidth: 1440,
+      isCoarsePointer: false,
+      scrollY: 0,
+      hasDetectedScrollFrame,
+    };
+  }
+  const isCoarsePointer =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(pointer: coarse)').matches
+      : false;
+  return {
+    viewportWidth: window.innerWidth,
+    isCoarsePointer,
+    scrollY: window.scrollY,
+    hasDetectedScrollFrame,
+  };
+}
+
 export function EmbersHeroCinema({
   reducedMotion,
   autostart,
@@ -42,6 +65,9 @@ export function EmbersHeroCinema({
 }: EmbersHeroCinemaProps) {
   const [moundsUrl, setMoundsUrl] = useState<string>(EMBERS_ASSETS.moundsCutout);
   const [introStarted, setIntroStarted] = useState<boolean>(reducedMotion || autostart);
+  const [hiResLoaded, setHiResLoaded] = useState<boolean>(() =>
+    shouldLoadDeferredHeroMedia(readCurrentMediaContext(false))
+  );
 
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
@@ -61,9 +87,57 @@ export function EmbersHeroCinema({
   const s2CardRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const introDoneRef = useRef<boolean>(reducedMotion || autostart);
+  const hiResLoadedRef = useRef<boolean>(hiResLoaded);
   const springRef = useRef<SpringState>({ value: 0, velocity: 0 });
   const onDiveProgressRef = useRef(onDiveProgress);
   onDiveProgressRef.current = onDiveProgress;
+
+  const unlockHiResMedia = useCallback(() => {
+    if (hiResLoadedRef.current) return;
+    hiResLoadedRef.current = true;
+    setHiResLoaded(true);
+  }, []);
+
+  // Mobile lazy-loading gate: defer high-res secondary plates & case cards until the
+  // first scroll frame is detected on mobile viewports (eager on desktop).
+  useEffect(() => {
+    if (hiResLoadedRef.current) return;
+
+    let scrollFrameRaf = 0;
+
+    const triggerAfterFirstScrollFrame = () => {
+      if (hiResLoadedRef.current || scrollFrameRaf) return;
+      scrollFrameRaf = window.requestAnimationFrame(() => {
+        scrollFrameRaf = 0;
+        if (shouldLoadDeferredHeroMedia(readCurrentMediaContext(true))) {
+          unlockHiResMedia();
+        }
+      });
+    };
+
+    const onScroll = () => {
+      if (window.scrollY > 0) {
+        triggerAfterFirstScrollFrame();
+      }
+    };
+
+    const onResize = () => {
+      if (shouldLoadDeferredHeroMedia(readCurrentMediaContext(false))) {
+        unlockHiResMedia();
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      if (scrollFrameRaf) {
+        window.cancelAnimationFrame(scrollFrameRaf);
+      }
+    };
+  }, [unlockHiResMedia]);
 
   // 1. Embers Foundry load sequence: clean mounds PNG green fringe + entrance choreography
   useEffect(() => {
@@ -330,6 +404,9 @@ export function EmbersHeroCinema({
         : Math.max(1, window.innerHeight * 1.6);
 
       const targetScroll = clamp(window.scrollY, 0, maxDiveScroll);
+      if (!hiResLoadedRef.current && targetScroll > 0) {
+        unlockHiResMedia();
+      }
       const omega = reducedMotion ? 40 : 7.2;
 
       springRef.current = stepCriticallyDampedSpring(springRef.current, targetScroll, dt, omega);
@@ -356,7 +433,7 @@ export function EmbersHeroCinema({
       window.removeEventListener('resize', onResize);
       window.cancelAnimationFrame(rafId);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, unlockHiResMedia]);
 
   const stageClass = [
     'embers-stage',
@@ -374,6 +451,7 @@ export function EmbersHeroCinema({
         className={stageClass}
         data-cinema-state="hero"
         data-dive-progress="0.000"
+        data-hires-loaded={hiResLoaded ? 'true' : 'false'}
         aria-label="Apresentação Agência KemaLab"
       >
         {/* Layer 1: Straight-on Courtyard Hero Plate — zooms exponentially inward (2^f) */}
@@ -386,13 +464,15 @@ export function EmbersHeroCinema({
           decoding="async"
         />
 
-        {/* Layer 2: Nested Inner Portal Plate — emerges from inside the glowing copper gate */}
+        {/* Layer 2: Nested Inner Portal Plate — lazy-loaded after first scroll frame on mobile */}
         <img
           ref={plateS2Ref}
-          src={EMBERS_ASSETS.section2Plate}
+          src={hiResLoaded ? EMBERS_ASSETS.section2Plate : TRANSPARENT_PIXEL_DATA_URI}
+          data-lazy-src={EMBERS_ASSETS.section2Plate}
           alt=""
           aria-hidden="true"
           className="embers-plate plate-s2"
+          loading="lazy"
           decoding="async"
         />
 
@@ -435,18 +515,21 @@ export function EmbersHeroCinema({
 
         {/* Layer 5: State 1 Clean Whisper Editorial Bar (Zero text clutter) */}
         <div className="embers-h1-clean" ref={whisperWrapRef}>
-          <h1 className="sr-only">Agência KemaLab — Sites, SaaS e Automação com IA</h1>
+          <h1 className="sr-only">Agência KemaLab — Sites Institucionais, Landing Pages, Automação e CRM</h1>
           <div className="embers-whisper-mask">
             <div className="embers-whisper-bar" ref={whisperInnerRef}>
               <p className="embers-whisper-statement">
-                Sites, SaaS &amp; IA <span className="embers-serif-accent">sob medida</span>
+                Sites, Automação &amp; CRM <span className="embers-serif-accent">sob medida</span>
               </p>
               <div className="embers-whisper-right">
                 <span className="embers-location">São Paulo · BR</span>
                 <button
                   type="button"
                   className="embers-explore-link"
-                  onClick={onExploreDive}
+                  onClick={() => {
+                    unlockHiResMedia();
+                    onExploreDive();
+                  }}
                 >
                   <span>Explorar</span>
                   <span aria-hidden="true">↓</span>
@@ -459,17 +542,16 @@ export function EmbersHeroCinema({
         {/* Layer 6: State 2 — Courtyard Showcase emerging right out of the inward zoom dive */}
         <div className="embers-s2" ref={s2WrapRef} aria-hidden="true">
           <h2 className="embers-s2-title" ref={s2TitleRef}>
-            FORJAMOS
+            SITES &amp;
             <br />
-            PRODUTOS
+            AUTOMAÇÃO
             <br />
             QUE VENDEM.
           </h2>
 
           <p className="embers-s2-body" ref={s2BodyRef}>
-            Engenharia digital de precisão em São Paulo. Unimos direção de arte autoral,
-            plataformas SaaS em React e automação comercial 24h no WhatsApp para transformar
-            posicionamento em receita mensurável.
+            Sites institucionais, landing pages de alta conversão, automação no WhatsApp e CRM
+            integrado — criados em São Paulo para transformar visitas em vendas.
           </p>
 
           <button
@@ -501,7 +583,8 @@ export function EmbersHeroCinema({
               >
                 <span
                   className="embers-card-img"
-                  style={{ backgroundImage: `url(${item.image})` }}
+                  data-lazy-src={item.image}
+                  style={hiResLoaded ? { backgroundImage: `url(${item.image})` } : undefined}
                 />
                 <span className="embers-card-grad" aria-hidden="true" />
                 <span className="embers-card-meta">

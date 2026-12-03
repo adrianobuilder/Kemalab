@@ -1,6 +1,6 @@
 {
   "name": "Agência KemaLab",
-  "description": "Agência de engenharia digital em São Paulo especializada em sites de alta conversão, produtos SaaS sob medida e automação inteligente com IA e WhatsApp.",
+  "description": "Agência digital em São Paulo especializada em sites institucionais, landing pages de alta conversão, automação comercial no WhatsApp e CRM integrado.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

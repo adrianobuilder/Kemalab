@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   CLIENT_PARTNERS,
   IMPACT_METRICS,
@@ -9,11 +10,17 @@ import {
   formatAnimatedMetric,
   parseMetricSpec,
 } from '../utils/motionSitesSectionsEngine';
+import { resolveUiTransition } from '../utils/motionTokens';
+import { EditorialReveal } from './EditorialReveal';
 import { TestimonialsDistillScanner } from './TestimonialsDistillScanner';
 
 const METRIC_BAR_RATIOS = [0.92, 0.84, 0.96, 0.89];
 
-export function ProofMetricsSection() {
+interface ProofMetricsSectionProps {
+  reducedMotion?: boolean;
+}
+
+export function ProofMetricsSection({ reducedMotion = false }: ProofMetricsSectionProps) {
   const [activePartner, setActivePartner] = useState<ClientPartner>(CLIENT_PARTNERS[0]);
   const [hoveredMetricIdx, setHoveredMetricIdx] = useState<number | null>(null);
   const [odometerProgress, setOdometerProgress] = useState(0);
@@ -190,11 +197,22 @@ export function ProofMetricsSection() {
           <div className="partners-velocity-head">
             <span className="section-index-label">01 · Marcas atendidas</span>
             <div className="partners-whisper-detail" aria-live="polite">
-              <strong className="partners-whisper-brand">{activePartner.name}</strong>
-              <span className="partners-whisper-sep" aria-hidden="true">·</span>
-              <span>{activePartner.scope}</span>
-              <span className="partners-whisper-sep" aria-hidden="true">·</span>
-              <span className="partners-whisper-result">{activePartner.result}</span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activePartner.name}
+                  className="partners-whisper-row"
+                  initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={resolveUiTransition('micro', reducedMotion)}
+                >
+                  <strong className="partners-whisper-brand">{activePartner.name}</strong>
+                  <span className="partners-whisper-sep" aria-hidden="true">·</span>
+                  <span>{activePartner.scope}</span>
+                  <span className="partners-whisper-sep" aria-hidden="true">·</span>
+                  <span className="partners-whisper-result">{activePartner.result}</span>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
 
@@ -242,7 +260,7 @@ export function ProofMetricsSection() {
 
         {/* 02 · Impacto mensurável — MotionSites Kinetic Odometer & Specular Hairline Grid */}
         <div className="metrics-block">
-          <div className="section-split-header metrics-split-top">
+          <EditorialReveal reducedMotion={reducedMotion} className="section-split-header metrics-split-top">
             <div>
               <span className="section-index-label">02 · Impacto mensurável</span>
               <h2 className="editorial-heading-dark">
@@ -252,9 +270,9 @@ export function ProofMetricsSection() {
             </div>
             <p className="metrics-editorial-note">
               Indicadores consolidados dos últimos 18 meses em produção com
-              clientes de saúde, arquitetura, finanças e SaaS B2B.
+              clientes de saúde, arquitetura, finanças e serviços B2B.
             </p>
-          </div>
+          </EditorialReveal>
 
           <div
             ref={metricsGridRef}
@@ -297,8 +315,8 @@ export function ProofMetricsSection() {
         </div>
       </div>
 
-      {/* 03 · Depoimentos — Distill Scanner Belt */}
-      <TestimonialsDistillScanner />
+      {/* 03 · Depoimentos — Distill Scanner Belt + 8-Testimonial Editorial Archive */}
+      <TestimonialsDistillScanner reducedMotion={reducedMotion} />
     </section>
   );
 }

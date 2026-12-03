@@ -1,11 +1,14 @@
 import { NAV_CHAPTERS } from '../data/kemalabData';
 import { AGENCY_EMAIL, WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../utils/choreography';
 
+import type { LegalPageId } from '../utils/legalRoutes';
+
 interface MenuOverlayProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigate: (target: string) => void;
   onCopyEmail: () => void;
+  onOpenLegal: (page: LegalPageId) => void;
 }
 
 export function MenuOverlay({
@@ -13,6 +16,7 @@ export function MenuOverlay({
   onClose,
   onNavigate,
   onCopyEmail,
+  onOpenLegal,
 }: MenuOverlayProps) {
   const whatsappHref = buildWhatsAppUrl(
     'Olá, Agência KemaLab! Quero agendar um diagnóstico comercial para meu próximo projeto digital.'
@@ -49,6 +53,30 @@ export function MenuOverlay({
       <div className="menu-footer">
         <span>São Paulo, SP — Atendimento para todo o Brasil</span>
         <div className="menu-footer-links">
+          <a
+            href="/privacidade"
+            className="menu-footer-link"
+            tabIndex={isOpen ? 0 : -1}
+            onClick={(event) => {
+              event.preventDefault();
+              onClose();
+              onOpenLegal('privacidade');
+            }}
+          >
+            Privacidade
+          </a>
+          <a
+            href="/termos"
+            className="menu-footer-link"
+            tabIndex={isOpen ? 0 : -1}
+            onClick={(event) => {
+              event.preventDefault();
+              onClose();
+              onOpenLegal('termos');
+            }}
+          >
+            Termos de Uso
+          </a>
           <a
             href={whatsappHref}
             target="_blank"
