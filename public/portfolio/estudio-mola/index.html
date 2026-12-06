@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estúdio Mola · Fisioterapia e Pilates</title>
+  <meta name="description" content="Fisioterapia e Pilates com avaliação antes da primeira aula e no máximo 3 pessoas por horário. Página de demonstração com marca fictícia.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0E3A40">
+  <meta property="og:title" content="Estúdio Mola · Fisioterapia e Pilates">
+  <meta property="og:description" content="Respire. Um estúdio pequeno para cuidar da sua coluna com calma.">
+  <!-- DEPLOY STEP: trocar og:image e og:url pelas URLs absolutas do ar -->
+  <meta property="og:image" content="assets/video/abertura-fim.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,300..800;1,50..150,300..800&family=Martian+Mono:wdth,wght@87.5..112.5,300..600&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,300..800;1,50..150,300..800&family=Martian+Mono:wdth,wght@87.5..112.5,300..600&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap"></noscript>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script>
+    /* Portão da abertura decidido antes da primeira pintura (o abertura.js reavalia ao vivo com as mesmas 5 regras). */
+    (function () {
+      var d = document.documentElement;
+      d.classList.replace("sem-js", "com-js");
+      var G = ["(max-width: 720px)", "(orientation: portrait) and (max-width: 1024px)", "(orientation: portrait) and (pointer: coarse)", "(orientation: landscape) and (pointer: coarse) and (max-height: 560px)", "(prefers-reduced-motion: reduce)"];
+      if (!G.some(function (q) { return matchMedia(q).matches; })) d.classList.add("scrub-on");
+      if (/[?&]gravar=1/.test(location.search)) d.classList.add("gravando");
+    })();
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/gsap/CustomEase.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="assets/js/nucleo.js"></script>
+  <script type="module" src="assets/js/abertura.js"></script>
+  <script type="module" src="assets/js/coluna.js"></script>
+  <script type="module" src="assets/js/secoes.js"></script>
+  <script type="module" src="assets/js/efeitos.js"></script>
+</head>
+<body>
+  <aside aria-label="Aviso de demonstração" style="position:fixed;z-index:9999;inset:auto 0 0;background:#1b1713;color:#fff7ef;text-align:center;padding:8px 12px max(8px,env(safe-area-inset-bottom));font:600 13px/1.4 system-ui;">Site de demonstração · marca fictícia · <a href="/#projetos" style="color:inherit;text-decoration:underline">Voltar à KemaLab</a></aside>
+  <a class="pular" href="#main">Pular para o conteúdo</a>
+
+  <!-- grão de filme e luz ambiente fixos atrás e por cima de tudo -->
+  <div class="ambiente" aria-hidden="true"></div>
+  <svg class="grao" aria-hidden="true" width="100%" height="100%">
+    <filter id="f-grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#f-grao)"/>
+  </svg>
+
+  <header class="nav" data-nav>
+    <a class="nav__marca" href="#topo" aria-label="Estúdio Mola, voltar ao começo">
+      <svg class="nav__simbolo" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor" opacity=".08"/><path d="M8 26c3-9 5-9 6 0s3 9 6 0 3-9 6 0 3 9 6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="nav__nome"><b class="mola-tipo">Estúdio Mola</b><small>Fisioterapia e Pilates</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#coluna">Coluna 3D</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#estudio">Estúdio</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <a class="botao botao--petroleo nav__cta" href="#final"><span>Agendar avaliação</span></a>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. ABERTURA: vídeo controlado pela rolagem -->
+    <section id="topo" class="abertura" aria-label="Abertura" data-raiox-nome="Abertura" data-raiox="Vídeo gerado no Seedance 2.5 a partir de uma imagem do Nano Banana Pro · Vídeo que anda com a rolagem (scrub com seek travado) · Legendas em faixas, cada uma com uma entrada própria · Véu claro atrás do texto para leitura · No celular, imagem parada em alta com zoom lento">
+      <div class="abertura__palco">
+        <div class="abertura__poster" aria-hidden="true"></div>
+        <video class="abertura__video" preload="none" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        <div class="abertura__veu" aria-hidden="true"></div>
+
+        <div class="abertura__faixas" data-raiox-item="Legendas guiadas pela rolagem">
+          <div class="faixa faixa--1" data-a="0" data-b="0.25">
+            <p class="kicker">Fisioterapia e Pilates<span class="so-largo"> · São Paulo</span></p>
+            <h1 class="faixa__titulo faixa__titulo--enorme" data-split="desfoque">Respire.</h1>
+            <p class="faixa__texto">Um estúdio pequeno para cuidar da sua coluna com calma.</p>
+          </div>
+          <div class="faixa faixa--2" data-a="0.27" data-b="0.51">
+            <p class="faixa__titulo" data-split="deriva">Seu corpo tem um eixo.</p>
+            <p class="faixa__texto">A gente começa entendendo o seu.</p>
+          </div>
+          <div class="faixa faixa--3" data-a="0.53" data-b="0.77">
+            <p class="faixa__titulo" data-split="grade">Até 3 pessoas por horário.</p>
+            <p class="faixa__texto">E uma fisioterapeuta perto, do primeiro ao último exercício.</p>
+          </div>
+          <div class="faixa faixa--4" data-a="0.79" data-b="1">
+            <p class="kicker kicker--sub">Fisioterapia e Pilates</p>
+            <p class="faixa__marca mola-tipo" data-split="sobe">Estúdio Mola</p>
+            <p class="faixa__texto faixa__texto--sub">Fisioterapia e Pilates com avaliação antes da primeira aula.</p>
+            <div class="faixa__acoes">
+              <a class="botao botao--petroleo" href="#final"><span>Agendar avaliação</span></a>
+              <a class="botao botao--linha" href="#coluna"><span>Ver a coluna em 3D</span></a>
+            </div>
+            <p class="faixa__registro">Clara Menezes · fisioterapeuta · CREFITO-0/000000-F (exemplo)</p>
+          </div>
+        </div>
+
+        <svg class="abertura__anel" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="3"/><circle class="abertura__anel-cheio" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+        <div class="abertura__dica" aria-hidden="true">
+          <svg viewBox="0 0 24 40"><path d="M12 4c-6 3-6 5 0 8s6 5 0 8-6 5 0 8 6 5 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Role devagar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. A COLUNA EM 3D -->
+    <section id="coluna" class="coluna" aria-labelledby="coluna-titulo" data-raiox-nome="Coluna 3D" data-raiox="Coluna 3D escrita em código com Three.js, sem modelo baixado · 33 peças montadas de formas simples (cilindro, anel, cone) · Curvas que se alinham conforme a rolagem · Toque numa região: a câmera vai até ela (raycasting) · Modo exame com shader de borda (fresnel) · Luz de estúdio gerada em código (RoomEnvironment)">
+      <div class="coluna__palco">
+        <div class="coluna__fundo" aria-hidden="true"><span class="coluna__eixo mola-tipo">eixo</span></div>
+        <canvas class="coluna__canvas" aria-hidden="true" data-raiox-item="Three.js · coluna feita em código"></canvas>
+        <div class="coluna__rotulos" aria-hidden="true"></div>
+
+        <div class="coluna__texto">
+          <p class="kicker kicker--claro">Coluna 3D</p>
+          <h2 id="coluna-titulo" class="titulo titulo--claro" data-revela>Vértebra por vértebra.</h2>
+          <ol class="coluna__passos" aria-live="polite">
+            <li class="coluna__passo is-ativo" data-passo="0"><b>Como ela chega</b><span>Horas sentado, ombro levantado, o celular na mão. A coluna sente o dia inteiro.</span></li>
+            <li class="coluna__passo" data-passo="1"><b>O que a avaliação olha</b><span>Como cada parte se move, onde dói, o que piora e o que alivia.</span></li>
+            <li class="coluna__passo" data-passo="2"><b>Como o plano trabalha</b><span>Exercícios para cada região, no ritmo que o seu corpo aceita.</span></li>
+          </ol>
+        </div>
+
+        <div class="coluna__painel">
+          <p class="coluna__painel-topo"><span>Toque numa região</span><span class="coluna__ilustracao">ilustração</span></p>
+          <div class="coluna__regioes" role="group" aria-label="Regiões da coluna">
+            <button type="button" class="regiao" data-regiao="cervical" aria-pressed="false"><b>Cervical</b><span>C1 a C7</span></button>
+            <button type="button" class="regiao" data-regiao="toracica" aria-pressed="false"><b>Torácica</b><span>T1 a T12</span></button>
+            <button type="button" class="regiao" data-regiao="lombar" aria-pressed="false"><b>Lombar</b><span>L1 a L5</span></button>
+            <button type="button" class="regiao" data-regiao="sacro" aria-pressed="false"><b>Sacro e cóccix</b><span>a base</span></button>
+          </div>
+          <div class="coluna__cartao" aria-live="polite">
+            <p class="coluna__cartao-rotulo">O que a avaliação olha aqui</p>
+            <p class="coluna__cartao-texto">Escolha uma região para ver o que a fisioterapeuta observa nela.</p>
+          </div>
+          <button type="button" class="coluna__exame" aria-pressed="false" data-raiox-item="Shader de raio-x (fresnel)"><span class="coluna__exame-luz" aria-hidden="true"></span>Ver em raio-x</button>
+        </div>
+
+        <div class="coluna__hud" aria-hidden="true">
+          <span class="coluna__hud-rotulo">tensa</span>
+          <span class="coluna__barra"><i></i></span>
+          <span class="coluna__hud-rotulo">no eixo</span>
+          <span class="coluna__hud-dica">arraste para girar</span>
+        </div>
+        <p class="coluna__sem3d" hidden>Seu navegador não abriu o 3D. As regiões e o que a avaliação olha continuam aqui ao lado.</p>
+      </div>
+    </section>
+
+    <!-- 3. MÉTODO -->
+    <section id="metodo" class="metodo" aria-labelledby="metodo-titulo" data-raiox-nome="Método" data-raiox="Mola desenhada em SVG por código que estica com a rolagem · Passos que entram em sequência · Foto com máscara que abre com a rolagem">
+      <div class="metodo__cabeca">
+        <p class="kicker">Método</p>
+        <h2 id="metodo-titulo" class="titulo" data-revela>Como funciona no Mola.</h2>
+      </div>
+      <div class="metodo__corpo">
+        <svg class="metodo__mola" aria-hidden="true" preserveAspectRatio="none"><path class="metodo__mola-guia"/><path class="metodo__mola-traco"/></svg>
+        <ol class="metodo__passos">
+          <li class="metodo__passo" data-sobe><span class="metodo__num">01</span><h3>Avaliação antes da primeira aula</h3><p>Uma hora com a fisioterapeuta: como você se move, onde dói, o que faz no dia a dia e o que já tentou.</p></li>
+          <li class="metodo__passo" data-sobe><span class="metodo__num">02</span><h3>O plano por escrito</h3><p>Antes de assinar, você leva para casa a frequência, os objetivos e as regras de falta, reposição e cancelamento.</p></li>
+          <li class="metodo__passo" data-sobe><span class="metodo__num">03</span><h3>No máximo 3 pessoas por horário</h3><p>A fisioterapeuta corrige de perto. Ninguém fica sozinho num aparelho.</p></li>
+          <li class="metodo__passo" data-sobe><span class="metodo__num">04</span><h3>Reavaliação a cada 8 semanas</h3><p>A gente refaz os testes da primeira avaliação e ajusta o plano com você.</p></li>
+          <li class="metodo__passo" data-sobe><span class="metodo__num">05</span><h3>Resposta no WhatsApp</h3><p>Dúvida, falta ou remarcação: alguém da equipe responde no horário do estúdio.</p></li>
+        </ol>
+        <figure class="metodo__foto" data-raiox-item="Imagem gerada no Nano Banana Pro">
+          <div class="metodo__foto-mascara"><img src="assets/img/avaliacao.webp" srcset="assets/img/avaliacao-p.webp 760w, assets/img/avaliacao.webp 1600w" sizes="(max-width: 900px) 92vw, 40vw" alt="Sala de avaliação com maca azul-petróleo, espaldar de madeira e luz da manhã" width="1600" height="1073" loading="lazy" decoding="async"></div>
+          <figcaption>Sala de avaliação</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. PARA QUEM É -->
+    <section id="para-quem" class="paraquem" aria-labelledby="paraquem-titulo" data-raiox-nome="Para quem é" data-raiox="Mini colunas em SVG geradas por código, com a região de cada caso acesa · Cartões com mola no hover (curva com overshoot)">
+      <div class="paraquem__cabeca">
+        <p class="kicker kicker--claro">Para quem é</p>
+        <h2 id="paraquem-titulo" class="titulo titulo--claro" data-revela>Para quem quer cuidar da coluna sem pressa.</h2>
+      </div>
+      <ul class="paraquem__cartoes">
+        <li class="cartao" data-sobe>
+          <svg class="cartao__coluna" data-destaque="lombar" viewBox="0 0 70 150" aria-hidden="true"></svg>
+          <h3>Dor lombar</h3>
+          <p>Para quem sente as costas no fim do dia. A avaliação procura o que está por trás da dor antes de qualquer exercício.</p>
+        </li>
+        <li class="cartao" data-sobe>
+          <svg class="cartao__coluna" data-destaque="cervical" viewBox="0 0 70 150" aria-hidden="true"></svg>
+          <h3>Pescoço e ombros de quem trabalha sentado</h3>
+          <p>Horas no computador pesam. A gente olha a postura, a respiração e o jeito que você usa a mesa.</p>
+        </li>
+        <li class="cartao" data-sobe>
+          <svg class="cartao__coluna" data-destaque="cruz" viewBox="0 0 70 150" aria-hidden="true"></svg>
+          <h3>Pós-operatório</h3>
+          <p>Com a liberação do seu médico, o plano acompanha cada fase da recuperação.</p>
+        </li>
+        <li class="cartao" data-sobe>
+          <svg class="cartao__coluna" data-destaque="todas" viewBox="0 0 70 150" aria-hidden="true"></svg>
+          <h3>Começar com segurança</h3>
+          <p>Nunca fez Pilates ou parou faz tempo? A primeira aula começa do que o seu corpo já faz bem.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. O ESTÚDIO -->
+    <section id="estudio" class="estudio" aria-labelledby="estudio-titulo" data-raiox-nome="O estúdio" data-raiox="Galeria horizontal presa na tela (pin do ScrollTrigger) · Imagens geradas no Nano Banana Pro e no Seedance 2.5 · Parallax dentro de cada quadro">
+      <div class="estudio__trilho">
+        <div class="estudio__intro">
+          <p class="kicker">O estúdio</p>
+          <h2 id="estudio-titulo" class="titulo" data-revela>Luz da manhã, aparelhos de madeira e espaço para respirar.</h2>
+          <p class="estudio__lede">Três salas. Uma para avaliar, duas para treinar. Nenhuma com música alta.</p>
+        </div>
+        <figure class="quadro quadro--largo"><div class="quadro__janela"><img src="assets/img/sala.webp" srcset="assets/img/sala-p.webp 760w, assets/img/sala.webp 1800w" sizes="(max-width: 900px) 92vw, 62vw" alt="Sala com cadillac, cadeira e barril de madeira, parede de argila e janelas com cortina de linho" width="1800" height="1005" loading="lazy" decoding="async"></div><figcaption><span>01</span> Sala dos aparelhos</figcaption></figure>
+        <figure class="quadro quadro--alto"><div class="quadro__janela"><img src="assets/img/detalhe-mola.webp" srcset="assets/img/detalhe-mola-p.webp 760w, assets/img/detalhe-mola.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" alt="Detalhe das molas de aço presas na estrutura de carvalho de um reformer" width="1200" height="1490" loading="lazy" decoding="async"></div><figcaption><span>02</span> As molas que dão nome ao estúdio</figcaption></figure>
+        <figure class="quadro quadro--alto"><div class="quadro__janela"><img src="assets/img/recepcao.webp" srcset="assets/img/recepcao-p.webp 760w, assets/img/recepcao.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" alt="Recepção com banco de carvalho, almofadas azul-petróleo e parede de argila" width="1200" height="1490" loading="lazy" decoding="async"></div><figcaption><span>03</span> Recepção, com água e calma</figcaption></figure>
+        <figure class="quadro quadro--largo"><div class="quadro__janela"><img src="assets/img/estudio-fim.webp" alt="Sala de reformers com sol da manhã entrando pela janela" width="1600" height="892" loading="lazy" decoding="async"></div><figcaption><span>04</span> Sete da manhã, primeira turma</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 6. PLANOS -->
+    <section id="planos" class="planos" aria-labelledby="planos-titulo" data-raiox-nome="Planos" data-raiox="Mola em SVG gerada por código que comprime com a frequência · Sem preço na página, como pedem as regras da fisioterapia">
+      <div class="planos__grade">
+        <div class="planos__texto">
+          <p class="kicker kicker--claro">Planos</p>
+          <h2 id="planos-titulo" class="titulo titulo--claro" data-revela>Escolha quantas vezes por semana.</h2>
+          <div class="planos__seletor" role="radiogroup" aria-label="Frequência">
+            <button type="button" role="radio" aria-checked="false" data-plano="1"><b>1x</b><span>por semana</span></button>
+            <button type="button" role="radio" aria-checked="true" data-plano="2"><b>2x</b><span>por semana</span></button>
+            <button type="button" role="radio" aria-checked="false" data-plano="3"><b>3x</b><span>por semana</span></button>
+            <i class="planos__marcador" aria-hidden="true"></i>
+          </div>
+          <div class="planos__detalhe" aria-live="polite">
+            <p class="planos__para">Um ritmo bom para quem chega com dor e quer acompanhar de perto.</p>
+            <ul class="planos__itens">
+              <li>2 aulas de 55 min por semana</li>
+              <li>Avaliação inicial e reavaliação a cada 8 semanas</li>
+              <li>Reposição de até 2 faltas por mês</li>
+            </ul>
+          </div>
+        </div>
+        <div class="planos__lado">
+          <svg class="planos__mola" viewBox="0 0 220 420" aria-hidden="true" data-raiox-item="Mola feita em código"><line class="planos__mola-base" x1="40" y1="404" x2="180" y2="404"/><line class="planos__mola-topo" x1="40" y1="20" x2="180" y2="20"/><path class="planos__mola-tras"/><path class="planos__mola-fio"/></svg>
+          <div class="planos__preco">
+            <p class="planos__preco-rotulo">Valores no WhatsApp</p>
+            <p class="planos__preco-nota">Por que o preço não está aqui? As regras da fisioterapia pedem cuidado com valor em anúncio. A gente manda tudo por escrito, junto com as regras do plano.</p>
+            <a class="botao botao--osso" href="#final" data-zap><span>Pedir valores no WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EQUIPE -->
+    <section id="equipe" class="equipe" aria-labelledby="equipe-titulo" data-raiox-nome="Equipe" data-raiox="Um bloco de cor da paleta para cada fisioterapeuta (argila, petróleo, sálvia) · Iniciais desenhadas a traço dentro de uma mola em SVG que se desenha ao entrar · Grão de papel feito em SVG (feTurbulence) · Sem foto de rosto">
+      <div class="equipe__cabeca">
+        <p class="kicker">Equipe</p>
+        <h2 id="equipe-titulo" class="titulo" data-revela>Três fisioterapeutas. Nenhuma turma cheia.</h2>
+      </div>
+      <ul class="equipe__lista">
+        <li class="pessoa pessoa--argila" data-sobe>
+          <svg class="pessoa__mono" viewBox="0 0 300 210" aria-hidden="true" data-voltas="5" data-raiox-item="Mola e iniciais em SVG"><path class="pessoa__mola pessoa__mola--tras"/><text class="pessoa__letras" x="150" y="146" text-anchor="middle">CM</text><path class="pessoa__mola pessoa__mola--frente"/></svg>
+          <div class="pessoa__texto">
+            <p class="pessoa__papel">Fisioterapeuta · responsável técnica</p>
+            <h3>Clara Menezes</h3>
+            <p class="pessoa__registro">CREFITO-0/000000-F (exemplo)</p>
+            <p class="pessoa__foco">Atende coluna e pós-operatório.</p>
+          </div>
+        </li>
+        <li class="pessoa pessoa--petroleo" data-sobe>
+          <svg class="pessoa__mono" viewBox="0 0 300 210" aria-hidden="true" data-voltas="7"><path class="pessoa__mola pessoa__mola--tras"/><text class="pessoa__letras" x="150" y="146" text-anchor="middle">RS</text><path class="pessoa__mola pessoa__mola--frente"/></svg>
+          <div class="pessoa__texto">
+            <p class="pessoa__papel">Fisioterapeuta</p>
+            <h3>Rafael Souto</h3>
+            <p class="pessoa__registro">CREFITO-0/000001-F (exemplo)</p>
+            <p class="pessoa__foco">Atende quem trabalha sentado e quem volta a se exercitar.</p>
+          </div>
+        </li>
+        <li class="pessoa pessoa--salvia" data-sobe>
+          <svg class="pessoa__mono" viewBox="0 0 300 210" aria-hidden="true" data-voltas="4"><path class="pessoa__mola pessoa__mola--tras"/><text class="pessoa__letras" x="150" y="146" text-anchor="middle">BO</text><path class="pessoa__mola pessoa__mola--frente"/></svg>
+          <div class="pessoa__texto">
+            <p class="pessoa__papel">Fisioterapeuta</p>
+            <h3>Bia Okada</h3>
+            <p class="pessoa__registro">CREFITO-0/000002-F (exemplo)</p>
+            <p class="pessoa__foco">Atende gestantes com liberação médica e quem começa do zero.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. DÚVIDAS -->
+    <section id="duvidas" class="duvidas" aria-labelledby="duvidas-titulo" data-raiox-nome="Dúvidas" data-raiox="Palavra gigante vazada que anda com a rolagem · Mola desenhada como divisória entre as perguntas · Resposta que abre com efeito de mola (GSAP elastic) · Perguntas tiradas de reclamações reais do setor">
+      <p class="duvidas__fundo mola-tipo" aria-hidden="true" data-raiox-item="Palavra vazada (texto só com contorno)">pergunte</p>
+      <div class="duvidas__cabeca">
+        <p class="kicker">Dúvidas</p>
+        <h2 id="duvidas-titulo" class="titulo" data-revela>Perguntas que chegam no WhatsApp.</h2>
+        <div class="duvidas__cartao">
+          <p><b>Não achou a sua?</b> Pergunte no WhatsApp. A equipe responde no horário do estúdio.</p>
+          <a class="botao botao--argila" href="#final" data-zap><span>Perguntar no WhatsApp</span></a>
+        </div>
+      </div>
+      <div class="duvidas__lista">
+        <details class="duvida" data-sobe><summary><span class="duvida__num">01</span>Preciso de pedido médico?</summary><div class="duvida__resposta"><p>Para a avaliação, não. No pós-operatório, pedimos a liberação do seu médico antes de começar.</p></div></details>
+        <details class="duvida" data-sobe><summary><span class="duvida__num">02</span>Pilates resolve dor nas costas?</summary><div class="duvida__resposta"><p>Depende do que causa a dor. Na avaliação a gente explica o que viu e o que dá para trabalhar. Ninguém aqui promete cura.</p></div></details>
+        <details class="duvida" data-sobe><summary><span class="duvida__num">03</span>Quantas pessoas fazem aula comigo?</summary><div class="duvida__resposta"><p>No máximo 3 por horário, sempre com uma fisioterapeuta na sala.</p></div></details>
+        <details class="duvida" data-sobe><summary><span class="duvida__num">04</span>E se eu faltar?</summary><div class="duvida__resposta"><p>Avise até 3 horas antes e a aula volta para você na mesma semana ou na seguinte, conforme o seu plano.</p></div></details>
+        <details class="duvida" data-sobe><summary><span class="duvida__num">05</span>Como cancelo o plano?</summary><div class="duvida__resposta"><p>As regras de cancelamento vão por escrito antes de você assinar. Sem surpresa no meio do caminho.</p></div></details>
+        <details class="duvida" data-sobe><summary><span class="duvida__num">06</span>Nunca fiz Pilates. Consigo acompanhar?</summary><div class="duvida__resposta"><p>Consegue. A primeira aula começa do que o seu corpo já faz bem, e a fisioterapeuta ajusta cada exercício.</p></div></details>
+      </div>
+    </section>
+
+    <!-- 9. FINAL -->
+    <section id="final" class="final" aria-labelledby="final-titulo" data-raiox-nome="Final" data-raiox="Formulário com validação na página · Confirmação só na tela (demonstração: nada é enviado) · Imagem do fim do vídeo reaproveitada como fundo">
+      <div class="final__fundo" aria-hidden="true"></div>
+      <div class="final__grade">
+        <div class="final__texto">
+          <p class="kicker kicker--claro">Avaliação</p>
+          <h2 id="final-titulo" class="titulo titulo--claro titulo--final mola-tipo" data-revela>Marque sua avaliação.</h2>
+          <p class="final__lede">Uma hora com a fisioterapeuta, antes de qualquer aula. Você sai sabendo o que ela viu e qual é o plano.</p>
+          <ul class="final__info">
+            <li><span>WhatsApp</span><a href="#final" data-zap>(00) 00000-0000</a></li>
+            <li><span>Horário</span>Seg a sex, 6h às 21h · Sáb, 8h às 12h</li>
+            <li><span>Endereço</span>Endereço de exemplo · São Paulo, SP</li>
+          </ul>
+        </div>
+        <form method="dialog" autocomplete="off" class="formulario" novalidate data-raiox-item="Formulário: confirmação só na página">
+          <div class="formulario__campos">
+            <label class="campo"><span>Seu nome</span><input name="nome" type="text" autocomplete="off" required></label>
+            <label class="campo"><span>WhatsApp</span><input name="zap" type="tel" inputmode="tel" autocomplete="off" placeholder="(00) 00000-0000" required></label>
+            <fieldset class="campo campo--chips"><legend>Melhor período</legend>
+              <label><input type="radio" name="periodo" value="manhã" checked><span>Manhã</span></label>
+              <label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+              <label><input type="radio" name="periodo" value="noite"><span>Noite</span></label>
+            </fieldset>
+            <label class="campo"><span>O que te incomoda? <em>(opcional)</em></span><textarea name="incomoda" rows="3"></textarea></label>
+            <p class="formulario__erro" role="alert" hidden></p>
+            <button class="botao botao--argila formulario__enviar" type="submit"><span>Quero agendar</span></button>
+          </div>
+          <div class="formulario__ok" hidden tabindex="-1">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+            <p class="formulario__ok-titulo">Recebido<span class="formulario__ok-nome"></span>.</p>
+            <p>Num estúdio de verdade, a equipe responderia no seu WhatsApp. Esta página é uma demonstração: nada foi enviado.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__marca"><span class="mola-tipo">Estúdio Mola</span><small>Fisioterapia e Pilates</small></div>
+    <p>Responsável técnica: Clara Menezes, fisioterapeuta, CREFITO-0/000000-F (exemplo).</p>
+    <p>Marca, pessoas e números fictícios. Página de demonstração. Imagens e vídeo gerados com IA.</p>
+  </footer>
+
+  <div class="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

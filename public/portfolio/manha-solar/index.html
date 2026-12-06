@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manhã Solar · energia solar para casas</title>
+  <meta name="description" content="Projeto, instalação e acompanhamento de energia solar para casas no interior de São Paulo. Simule a sua conta e peça uma visita técnica. Marca fictícia, página de demonstração.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1530'/%3E%3Cpath d='M14 40a18 18 0 0 1 36 0z' fill='%23f4c26b'/%3E%3Cpath d='M8 44h48' stroke='%23ef8a5e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- DEPLOY STEP: trocar og:url e og:image pela URL absoluta do ar -->
+  <meta property="og:title" content="Manhã Solar · energia solar para casas">
+  <meta property="og:description" content="Todo dia o sol nasce no seu telhado. Simule a sua conta.">
+  <meta property="og:image" content="assets/img/abertura-fim.webp">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="preload" as="image" href="assets/img/abertura-poster.webp" media="(min-width: 721px)">
+  <link rel="preload" as="image" href="assets/img/abertura-cel-poster.webp" media="(max-width: 720px)">
+  <script>document.documentElement.classList.replace("sem-js", "com-js");</script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/gsap/DrawSVGPlugin.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="na-abertura">
+  <aside aria-label="Aviso de demonstração" style="position:fixed;z-index:9999;inset:auto 0 0;background:#1b1713;color:#fff7ef;text-align:center;padding:8px 12px max(8px,env(safe-area-inset-bottom));font:600 13px/1.4 system-ui;">Site de demonstração · marca fictícia · <a href="/#projetos" style="color:inherit;text-decoration:underline">Voltar à KemaLab</a></aside>
+  <a class="pular" href="#main">Pular para o conteúdo</a>
+  <div class="ceu-fundo" aria-hidden="true"></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="progresso" aria-hidden="true"><i></i></div>
+  <div class="aviso" role="status" aria-live="polite"></div>
+
+  <header class="nav" data-nav>
+    <a class="marca" href="#topo" aria-label="Manhã Solar, voltar ao topo">
+      <svg class="marca__sol" viewBox="0 0 40 40" aria-hidden="true"><path class="marca__disco" d="M7 26a13 13 0 0 1 26 0z"/><path class="marca__linha" d="M3 29.5h34"/><path class="marca__raio" d="M20 6v4M8.8 10.6l2.8 2.8M31.2 10.6l-2.8 2.8"/></svg>
+      <span>Manhã Solar</span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#simulador">Simular</a>
+      <a href="#como">Como funciona</a>
+      <a href="#obra">A obra</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao botao--nav" href="#final" data-magnetico>Pedir visita técnica</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 01 · ABERTURA -->
+    <section id="topo" class="abertura" data-ceu="madrugada" data-raiox="Vídeo gerado no Seedance 2.5 (Magnific) a partir de uma imagem do Nano Banana Pro · Vídeo que anda com a rolagem (um quadro-chave a cada 8) · Texto que nasce com o sol, letra por letra · Relógio do amanhecer preso ao vídeo">
+      <div class="abertura__palco">
+        <div class="abertura__poster" role="img" aria-label="Bairro de casas na hora azul; o sol nasce atrás dos morros e as placas solares de uma casa pegam a primeira luz."></div>
+        <video class="abertura__video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="abertura__scrim" aria-hidden="true"></div>
+
+        <div class="faixa faixa--1" data-faixa="0,0.30" data-entrada="nascer">
+          <p class="faixa__kicker mono">Energia solar para casas · interior de São Paulo</p>
+          <h1 class="faixa__titulo" data-dividir>Todo dia o sol nasce no seu telhado.</h1>
+        </div>
+
+        <div class="faixa faixa--2" data-faixa="0.36,0.64" data-entrada="varredura">
+          <p class="faixa__grande" data-dividir>Ele pode trabalhar para a sua casa.</p>
+          <p class="faixa__miuda">Uma equipe só cuida de tudo, no telhado e no papel.</p>
+        </div>
+
+        <div class="faixa faixa--3" data-faixa="0.72,1" data-entrada="assenta">
+          <p class="faixa__marca">Manhã Solar</p>
+          <p class="faixa__sub">Projeto, instalação e acompanhamento de energia solar para casas. Antes de qualquer número, a gente sobe no seu telhado.</p>
+          <div class="faixa__acoes">
+            <a class="botao botao--sol" href="#simulador" data-magnetico>Simular minha conta</a>
+            <a class="botao botao--vidro" href="#final" data-magnetico>Pedir visita técnica</a>
+          </div>
+        </div>
+
+        <div class="abertura__hud chip mono" data-raiox-item="Relógio ligado ao tempo do vídeo">
+          <span class="abertura__hud-ponto" aria-hidden="true"></span><b data-hud-hora>05:38</b><span data-hud-fase>hora azul</span>
+        </div>
+        <div class="abertura__dica mono" aria-hidden="true">
+          <svg class="abertura__anel" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><circle class="abertura__anel-carga" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+          <span>role para o sol nascer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · CASA 3D E SIMULADOR -->
+    <section id="simulador" class="casa" data-ceu="manha" aria-labelledby="sim-titulo" data-raiox="Casa 3D escrita em código (Three.js) · Céu físico com o sol de verdade (Sky do Three.js) · Sombras que andam com o sol · Reflexo do céu nas placas · Placas que descem conforme a conta · Raio-X do caminho da energia · Simulador com premissas e fontes">
+      <div class="casa__palco">
+        <canvas class="casa__canvas" data-cursor="arraste para girar" data-raiox-item="Three.js · casa, telhado e palmeiras feitos em código" aria-label="Casa em 3D com placas solares no telhado. O sol cruza o céu conforme a rolagem."></canvas>
+        <div class="casa__fallback" aria-hidden="true"></div>
+
+        <div class="casa__rotulos" aria-hidden="true">
+          <span class="rotulo rotulo--ouro" data-rotulo="0,8.8,2.4"><b>Placas</b>geram energia em corrente contínua</span>
+          <span class="rotulo rotulo--ouro rotulo--esq" data-rotulo="-10.2,1.8,4.7"><b>Inversor</b>transforma em energia de tomada</span>
+          <span class="rotulo rotulo--baixo" data-rotulo="-5.6,1.0,3.7"><b>Quadro</b>distribui para a casa</span>
+          <span class="rotulo rotulo--dir" data-rotulo="4.8,4.2,2.6"><b>Tomadas</b>a casa usa primeiro o que gera</span>
+          <span class="rotulo rotulo--esq" data-rotulo="-4.6,1.4,12.0"><b>Medidor</b>mede nos dois sentidos</span>
+          <span class="rotulo rotulo--ouro rotulo--dir" data-rotulo="-5.0,7.6,13.3"><b>Rede</b>recebe a sobra, que vira crédito</span>
+        </div>
+
+        <form method="dialog" autocomplete="off" class="sim" id="sim" novalidate data-raiox-item="Conta feita no navegador, com premissas e fontes">
+          <p class="sim__kicker mono">Simulador · estimativa</p>
+          <h2 class="sim__titulo" id="sim-titulo">Quanto sol cabe na sua conta?</h2>
+
+          <label class="sim__campo sim__campo--conta" for="sim-conta">
+            <span class="sim__rotulo">Sua conta de luz por mês</span>
+            <span class="sim__valor"><span aria-hidden="true">R$</span><input id="sim-conta" type="number" inputmode="numeric" min="0" max="20000" step="10" value="900"></span>
+          </label>
+          <input class="sim__faixa" id="sim-conta-faixa" type="range" min="100" max="3000" step="10" value="900" aria-label="Valor da conta de luz">
+
+          <fieldset class="sim__ligacao">
+            <legend class="sim__rotulo">Tipo de ligação</legend>
+            <label><input type="radio" name="ligacao" value="mono"><span>Mono<small>mínimo 30 kWh</small></span></label>
+            <label><input type="radio" name="ligacao" value="bi" checked><span>Bi<small>mínimo 50 kWh</small></span></label>
+            <label><input type="radio" name="ligacao" value="tri"><span>Tri<small>mínimo 100 kWh</small></span></label>
+          </fieldset>
+
+          <div class="sim__linha">
+            <label class="sim__campo" for="sim-uf"><span class="sim__rotulo">Estado</span><select id="sim-uf"></select></label>
+            <label class="sim__campo" for="sim-tarifa"><span class="sim__rotulo">Tarifa por kWh</span><span class="sim__valor sim__valor--peq"><span aria-hidden="true">R$</span><input id="sim-tarifa" type="number" inputmode="decimal" min="0.4" max="3" step="0.01" value="1.10"></span></label>
+          </div>
+
+          <output class="sim__resultado" for="sim-conta sim-uf sim-tarifa" aria-live="polite">
+            <div class="sim__placas"><b data-n="placas">5 a 6</b><span>placas de 585 W<br>no telhado</span></div>
+            <dl class="sim__numeros">
+              <div><dt>Potência</dt><dd data-n="pot">2,9 a 3,5 kWp</dd></div>
+              <div><dt>Investimento estimado</dt><dd data-n="inv">R$ 7,2 mil a R$ 8,6 mil</dd></div>
+              <div><dt>Conta estimada depois</dt><dd data-n="depois">R$ 45 a R$ 100 por mês</dd></div>
+              <div class="is-destaque"><dt>Economia estimada</dt><dd data-n="eco">R$ 350 a R$ 410 por mês</dd></div>
+            </dl>
+            <p class="sim__aviso" data-n="aviso">O mínimo da sua ligação continua e a taxa de iluminação pública da cidade também.</p>
+            <p class="sim__aviso sim__aviso--cap" data-n="capacidade" hidden></p>
+          </output>
+
+          <details class="sim__conta">
+            <summary>Como esta conta foi feita</summary>
+            <ol>
+              <li>Consumo: a conta dividida pela tarifa (<span data-n="consumo">409 kWh por mês</span>). A taxa de iluminação pública não entra na compensação.</li>
+              <li>A usina cobre o consumo menos o mínimo da sua ligação.</li>
+              <li>Sol do seu estado: <span data-n="regiao">Sudeste, 5,2 kWh/m² por dia</span>. Rendimento do sistema de 75% a 80%.</li>
+              <li>Placa de 585 W e R$ 2,45 por watt instalado, a média nacional residencial.</li>
+              <li>Conta depois: 60% do Fio B sobre a energia compensada (exemplo de R$ 0,12 por kWh), mais o mínimo da ligação nos meses em que ele é cobrado.</li>
+              <li>Fontes e datas no rodapé da página.</li>
+            </ol>
+          </details>
+
+          <a class="botao botao--sol botao--largo" href="#final" data-magnetico>Pedir visita técnica para o número exato</a>
+        </form>
+
+        <div class="casa__hud" data-raiox-item="Curva ilustrativa da geração num dia limpo">
+          <p class="casa__hora mono"><b data-sol-hora>06:00</b><span data-sol-fase>o sol nasce</span></p>
+          <svg class="curva" viewBox="0 0 300 100" aria-hidden="true">
+            <path class="curva__base" d="M8 92 H292"/>
+            <path class="curva__forma" d="M8 92 C 70 92, 90 16, 150 16 S 230 92, 292 92"/>
+            <path class="curva__rastro" pathLength="1" d="M8 92 C 70 92, 90 16, 150 16 S 230 92, 292 92"/>
+            <circle class="curva__ponto" cx="8" cy="92" r="5"/>
+          </svg>
+          <p class="casa__legenda mono">geração num dia limpo · curva ilustrativa</p>
+        </div>
+
+        <button class="casa__energia" type="button" data-energia aria-pressed="false" data-cursor="ver por dentro">
+          <span class="casa__energia-icone" aria-hidden="true"></span>Ver o caminho da energia
+        </button>
+        <p class="casa__dica mono" aria-hidden="true">role para o sol andar · arraste a casa para girar</p>
+      </div>
+    </section>
+
+    <!-- 03 · COMO FUNCIONA -->
+    <section id="como" class="como" data-ceu="dia" aria-labelledby="como-titulo" data-raiox="Linha do sol que se desenha com a rolagem (SVG e GSAP) · Texto que sobe por linha (GSAP SplitText)">
+      <div class="como__topo">
+        <p class="kicker mono">Como funciona</p>
+        <h2 id="como-titulo" class="titulo" data-revela>Cinco passos. A gente cuida de todos.</h2>
+        <p class="lede">Você acompanha cada etapa pelo WhatsApp, com foto e prazo.</p>
+      </div>
+      <div class="passos">
+        <svg class="passos__arco" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+          <path class="passos__arco-fundo" d="M40 240 C 320 -40, 880 -40, 1160 240"/>
+          <path class="passos__arco-linha" d="M40 240 C 320 -40, 880 -40, 1160 240"/>
+        </svg>
+        <div class="passos__sol" aria-hidden="true"></div>
+        <ol class="passos__lista">
+          <li class="passo" style="--i:0"><span class="passo__no" aria-hidden="true"></span><svg class="passo__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 L24 9 L43 24"/><path d="M10 20 V41 H38 V20"/><path d="M29 41 L34 15 M36 41 L41 15 M30.6 34 H37.4 M32 27 H38.8 M33.4 20 H40.2"/></svg><span class="passo__n mono">01</span><h3>Visita técnica</h3><p>Um técnico sobe no telhado, mede, vê a sombra das árvores e do vizinho e confere o quadro de energia.</p><span class="passo__prazo mono">agendada em até 3 dias úteis</span></li>
+          <li class="passo" style="--i:1"><span class="passo__no" aria-hidden="true"></span><svg class="passo__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5 H29 L37 13 V43 H11 Z"/><path d="M29 5 V13 H37"/><path d="M16 21 H32 M16 27 H32"/><path d="M17 35 L21 39 L30 30"/></svg><span class="passo__n mono">02</span><h3>Projeto e ART</h3><p>O engenheiro desenha o sistema para o seu telhado e o seu consumo, e assina a ART no CREA.</p><span class="passo__prazo mono">cerca de 5 dias úteis</span></li>
+          <li class="passo" style="--i:2"><span class="passo__no" aria-hidden="true"></span><svg class="passo__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 V43"/><path d="M12 11 H36"/><path d="M15 11 L13 16 M33 11 L35 16"/><path d="M3 14 Q 8 20 13 16 M35 16 Q 40 20 45 14"/><path d="M18 43 H30"/></svg><span class="passo__n mono">03</span><h3>Pedido na distribuidora</h3><p>A gente faz o pedido de conexão e acompanha até a aprovação. Cada novidade chega no seu WhatsApp.</p><span class="passo__prazo mono">o prazo é da distribuidora</span></li>
+          <li class="passo" style="--i:3"><span class="passo__no" aria-hidden="true"></span><svg class="passo__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30 L17 12 H41 L31 30 Z"/><path d="M12 21 H36 M25 12 L20 30 M33 12 L28 30"/><path d="M13 30 V41 M29 30 V41 M9 41 H33"/></svg><span class="passo__n mono">04</span><h3>Instalação</h3><p>Equipe própria, com capacete, cinto e linha de vida. Telha quebrada é trocada na hora.</p><span class="passo__prazo mono">1 ou 2 dias, numa casa como esta</span></li>
+          <li class="passo" style="--i:4"><span class="passo__no" aria-hidden="true"></span><svg class="passo__icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M18 33 C 21 32, 22 19, 26 18 S 29 26, 31 27"/><path d="M21 39 H27"/></svg><span class="passo__n mono">05</span><h3>Ligação e acompanhamento</h3><p>Depois da vistoria e da troca do medidor, o sistema liga. Você vê a geração no aplicativo do inversor.</p><span class="passo__prazo mono">revisão no primeiro ano</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 · A OBRA -->
+    <section id="obra" class="obra" data-ceu="tarde" aria-labelledby="obra-titulo" data-raiox="Fotos geradas no Nano Banana Pro (Magnific) · Fotos que andam mais devagar que a página (parallax)">
+      <div class="obra__topo">
+        <p class="kicker mono">A obra</p>
+        <h2 id="obra-titulo" class="titulo" data-revela>O capricho fica no telhado, onde quase ninguém olha.</h2>
+      </div>
+      <div class="obra__grade">
+        <figure class="foto foto--larga" data-paralaxe="8">
+          <div class="foto__moldura"><img src="assets/img/casa-tarde.webp" alt="Casa de dois andares no fim da tarde, com placas solares no telhado de telha cerâmica e uma piscina ao lado." width="1600" height="893" loading="lazy" decoding="async"></div>
+          <figcaption><span class="mono">01</span>As placas vão na água do telhado virada para o norte, que é a que mais pega sol no Brasil.</figcaption>
+        </figure>
+        <figure class="foto foto--alta" data-paralaxe="10">
+          <div class="foto__moldura"><img src="assets/img/telhado-detalhe.webp" alt="Detalhe de placas solares sobre telhas cerâmicas, com o céu do amanhecer refletido no vidro." width="1100" height="1366" loading="lazy" decoding="async"></div>
+          <figcaption><span class="mono">02</span>Estrutura própria para telha cerâmica, sem pisar onde quebra.</figcaption>
+        </figure>
+        <figure class="foto foto--alta foto--desce" data-paralaxe="12">
+          <div class="foto__moldura"><img src="assets/img/inversor.webp" alt="Inversor branco na parede da garagem, com cabos organizados dentro de eletrodutos cinza." width="1100" height="1366" loading="lazy" decoding="async"></div>
+          <figcaption><span class="mono">03</span>Inversor e quadro na parede da garagem, com os cabos dentro de eletroduto.</figcaption>
+        </figure>
+        <figure class="foto foto--larga foto--direita" data-paralaxe="8">
+          <div class="foto__moldura"><img src="assets/img/instalacao.webp" alt="Dois instaladores com capacete e cinto de segurança montando uma placa solar num telhado de telha cerâmica ao amanhecer." width="1600" height="893" loading="lazy" decoding="async"></div>
+          <figcaption><span class="mono">04</span>Capacete, cinto e linha de vida. Sempre.</figcaption>
+        </figure>
+      </div>
+      <p class="obra__nota mono">Imagens ilustrativas, geradas com IA.</p>
+    </section>
+
+    <!-- 05 · NO CONTRATO -->
+    <section id="incluso" class="incluso" data-ceu="dia" aria-labelledby="incluso-titulo" data-raiox="Cartões com luz que segue o mouse (CSS com variáveis) · Entrada em sequência (GSAP)">
+      <div class="incluso__topo">
+        <p class="kicker mono">No contrato</p>
+        <h2 id="incluso-titulo" class="titulo" data-revela>Tudo o que está incluso, por escrito.</h2>
+      </div>
+      <ul class="cartoes" data-surge="filhos">
+        <li class="cartao" data-luz><span class="cartao__n mono">01</span><h3>Visita técnica</h3><p>Medição do telhado, da sombra e do quadro de energia. Fazer o orçamento não custa nada.</p></li>
+        <li class="cartao" data-luz><span class="cartao__n mono">02</span><h3>Projeto e ART</h3><p>Projeto assinado pelo engenheiro responsável, com a ART registrada no CREA.</p></li>
+        <li class="cartao" data-luz><span class="cartao__n mono">03</span><h3>Pedido na distribuidora</h3><p>A gente monta o pedido de conexão e acompanha até a troca do medidor.</p></li>
+        <li class="cartao" data-luz><span class="cartao__n mono">04</span><h3>Placas e inversor</h3><p>Com a garantia de cada fabricante. Prazos e condições vão escritos no contrato.</p></li>
+        <li class="cartao" data-luz><span class="cartao__n mono">05</span><h3>Instalação</h3><p>Equipe própria e estrutura certa para o seu telhado. A garantia da instalação também vai no contrato.</p></li>
+        <li class="cartao" data-luz><span class="cartao__n mono">06</span><h3>Primeiro ano junto</h3><p>Você acompanha a geração pelo aplicativo do inversor, e a gente faz uma visita de revisão no primeiro ano.</p></li>
+      </ul>
+    </section>
+
+    <!-- 06 · PERGUNTAS -->
+    <section id="perguntas" class="perguntas" data-ceu="noite" aria-labelledby="perg-titulo" data-raiox="Perguntas que abrem e fecham sem script (details e summary)">
+      <div class="perguntas__topo">
+        <p class="kicker mono">Perguntas</p>
+        <h2 id="perg-titulo" class="titulo" data-revela>O que todo mundo pergunta antes de colocar placa.</h2>
+      </div>
+      <div class="perguntas__lista">
+        <details open><summary>A conta de luz zera?</summary><p>Não. Continua a taxa de iluminação pública da sua cidade e uma parte do custo de usar a rede, o Fio B, que em 2026 é de 60% sobre a energia compensada. Nos meses em que o consumo medido fica abaixo do mínimo da sua ligação (30, 50 ou 100 kWh), vale o mínimo.</p></details>
+        <details><summary>O que é o Fio B?</summary><p>É a parte da tarifa que paga a rede da distribuidora. Pela Lei 14.300, de 2022, quem liga um sistema novo paga um percentual dela sobre a energia que compensa: 60% em 2026, 75% em 2027 e 90% em 2028.</p></details>
+        <details><summary>Gera em dia nublado? E de noite?</summary><p>Em dia nublado gera menos. De noite não gera: a casa usa a energia da rede, e os créditos do dia entram na conta pelas regras da distribuidora.</p></details>
+        <details><summary>Quanto tempo leva tudo?</summary><p>A instalação em si costuma levar 1 ou 2 dias. O prazo maior é o da distribuidora para aprovar e trocar o medidor. Na visita técnica você recebe uma estimativa para o seu caso.</p></details>
+        <details><summary>Precisa de manutenção?</summary><p>Pouca: limpar as placas quando junta poeira e conferir a fixação e o inversor. Na entrega a gente mostra como fazer.</p></details>
+        <details><summary>E se eu me mudar?</summary><p>Dá para levar o sistema para a casa nova, com projeto novo e um novo pedido na distribuidora. O custo depende do telhado de lá.</p></details>
+      </div>
+    </section>
+
+    <!-- 07 · VISITA TÉCNICA -->
+    <section id="final" class="final" data-ceu="tarde" aria-labelledby="final-titulo" data-raiox="Formulário com validação no navegador (sem servidor) · Botões magnéticos">
+      <div class="final__sol" aria-hidden="true"></div>
+      <div class="final__texto">
+        <p class="kicker mono">Visita técnica</p>
+        <h2 id="final-titulo" class="titulo titulo--final" data-revela>O número exato sai do seu telhado.</h2>
+        <p class="lede">A gente mede, fotografa, olha a sombra e o quadro e manda a proposta por escrito.</p>
+        <a class="botao botao--vidro botao--whats" href="#" data-whats data-magnetico><span class="whats__ponto" aria-hidden="true"></span>WhatsApp (00) 00000-0000</a>
+      </div>
+      <form method="dialog" autocomplete="off" class="visita" id="visita" novalidate>
+        <div class="visita__campos">
+          <label class="campo"><span>Seu nome</span><input id="f-nome" name="nome" autocomplete="off" required></label>
+          <label class="campo"><span>Cidade</span><input id="f-cidade" name="cidade" autocomplete="address-level2" required></label>
+          <label class="campo"><span>Conta média (R$)</span><input id="f-conta" name="conta" type="number" inputmode="numeric" min="0" required></label>
+          <label class="campo"><span>WhatsApp</span><input id="f-whats" name="whats" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="off" required></label>
+          <fieldset class="campo campo--chips"><legend>Melhor período para a visita</legend>
+            <label><input type="radio" name="periodo" value="manha" checked><span>Manhã</span></label>
+            <label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+          </fieldset>
+        </div>
+        <button class="botao botao--sol botao--largo" type="submit" data-magnetico>Pedir visita técnica</button>
+        <p class="visita__nota">Página de demonstração: o envio fica só no seu navegador.</p>
+        <div class="visita__ok" hidden tabindex="-1"><b>Pedido anotado, <span data-nome></span>.</b> Esta é uma página de demonstração, então nada foi enviado. Numa página de verdade, a equipe chamaria você no WhatsApp para marcar a visita.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape" data-ceu="noite">
+    <div class="rodape__marca">
+      <p class="rodape__nome">Manhã Solar</p>
+      <p>Energia solar para casas no interior de São Paulo.</p>
+      <p class="mono">(00) 00000-0000 · contato@manhasolar.exemplo</p>
+    </div>
+    <div class="rodape__legal">
+      <p>Manhã Solar Energia · CNPJ 00.000.000/0001-00 (exemplo)<br>Engenheiro responsável: Tomás Ribeiro · CREA 0000000000 (exemplo)</p>
+    </div>
+    <div class="rodape__premissas">
+      <p class="rodape__titulo mono">Premissas do simulador, com fonte e data</p>
+      <ol>
+        <li>Tarifa residencial de R$ 0,851 por kWh sem impostos, projeção da ANEEL para 2026 (InfoTarifas, 2ª edição, via Poder360, 12/06/2026). Com ICMS de 17,3% e PIS/Cofins de 5,2% médios, cerca de R$ 1,10 por kWh (cálculo nosso). Outra edição do InfoTarifas cita R$ 998 por MWh (Canal Solar, 21/09/2026), cerca de R$ 1,29 por kWh. Você pode trocar a tarifa no simulador.</li>
+        <li>Sol: 5,2 kWh/m² por dia no Sudeste e 4,5 no Sul (Atlas Brasileiro de Energia Solar, 2ª edição, INPE, via revista Pesquisa FAPESP, ago/2017). Nos outros estados usamos 4,5, o valor mais baixo da faixa, para não exagerar.</li>
+        <li>Rendimento do sistema de 75% a 80%: premissa comum no mercado, sem fonte oficial conferida.</li>
+        <li>Placa de 585 W: premissa. Placas de 550 W a 700 W são vendidas no Brasil em 2026 (Canal Solar).</li>
+        <li>R$ 2,45 por Wp instalado, média nacional residencial (Radar Solfácil, 1º trimestre de 2026, via Cenário Energia, 09/06/2026).</li>
+        <li>Fio B: 60% em 2026 (Lei 14.300/2022, art. 27). Valor de exemplo: R$ 0,1239 por kWh compensado na CPFL Paulista (Canal Solar, 02/01/2026, atualizado em 30/09/2026).</li>
+        <li>Mínimo da ligação: 30, 50 ou 100 kWh (regra da ANEEL), cobrado quando o consumo medido fica abaixo dele (Lei 14.300/2022, art. 16, § 1º).</li>
+      </ol>
+    </div>
+    <p class="rodape__aviso">Marca, pessoas e números fictícios. Página de demonstração. Imagens e vídeo gerados com IA. O simulador dá uma estimativa: a geração real varia com clima, sombra, telhado e consumo.</p>
+  </footer>
+</body>
+</html>

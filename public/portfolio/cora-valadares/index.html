@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cora Valadares · Demonstração de site</title>
+  <meta name="description" content="Nutricionista em São Paulo e on-line. Um plano alimentar feito a partir da sua rotina. Página de demonstração com marca e pessoa fictícias.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2E241A">
+  <meta property="og:title" content="Cora Valadares · Nutricionista">
+  <meta property="og:description" content="Nutrição clínica em São Paulo e on-line. Um plano alimentar feito a partir da sua rotina.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preload" as="image" href="assets/img/abertura-clinica-a-1600.webp" imagesrcset="assets/img/abertura-clinica-a-1600.webp 1600w, assets/img/abertura-clinica-a-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..600&family=Spline+Sans+Mono:wght@400..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..600&family=Spline+Sans+Mono:wght@400..600&display=swap"></noscript>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.replace("sem-js", "com-js");
+      if (/[?&]gravar=1/.test(location.search)) d.classList.add("gravando");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("reduz");
+    })();
+  </script>
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="assets/js/nucleo.js"></script>
+  <script type="module" src="assets/js/efeitos.js"></script>
+  <script type="module" src="assets/js/regua.js"></script>
+  <script type="module" src="assets/js/inicio.js"></script>
+  <script type="module" src="assets/js/diferenca.js"></script>
+  <script type="module" src="assets/js/cena.js"></script>
+  <script type="module" src="assets/js/secoes.js"></script>
+</head>
+<body>
+  <aside aria-label="Aviso de demonstração" style="position:fixed;z-index:9999;inset:auto 0 0;background:#2e241a;color:#fff7e9;text-align:center;padding:8px 12px 8px;font:600 13px/1.4 system-ui;">
+    Site de demonstração · profissional fictícia · <a href="/#projetos" style="color:inherit;text-decoration:underline">Voltar à KemaLab</a>
+  </aside>
+  <svg class="grao-filme" aria-hidden="true"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#ruido)"/></svg>
+
+  <!-- marca da linha (miniatura do motivo), reaproveitada por todos os rótulos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="marca" viewBox="0 0 24 8" overflow="visible"><line x1="0" y1="4" x2="17" y2="4" style="stroke: currentColor; stroke-width: 1; opacity: .6"/><circle cx="20.5" cy="4" r="3.5" style="fill: var(--marca-ponto, #4F5B34)"/></symbol></defs></svg>
+
+  <header class="nav" data-nav>
+    <div class="nav__dentro">
+      <a class="nav__marca" href="#topo" aria-label="Cora Valadares, início">
+        <span class="monograma" aria-hidden="true">CV</span>
+        <span class="nav__nome" data-dado="nome">Cora Valadares</span>
+      </a>
+      <nav class="nav__links" aria-label="Seções">
+        <a href="#diferenca">Como funciona</a>
+        <a href="#processo">O processo</a>
+        <a href="#receitas">Receitas</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="botao botao--nav" href="#contato">Marcar consulta</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ABERTURA -->
+    <section class="abertura escuro" id="topo" data-raiox-nome="Abertura" data-raiox="Foto da clínica em tela cheia, gerada no Nano Banana Pro e pré-carregada (preload + srcset) · Degradê cor de carvalho só do lado do texto · Título que entra por linha, com máscara (GSAP SplitText)">
+      <div class="abertura__midia">
+        <img class="abertura__foto" src="assets/img/abertura-clinica-a-1600.webp" srcset="assets/img/abertura-clinica-a-1600.webp 1600w, assets/img/abertura-clinica-a-2400.webp 2400w" sizes="100vw" width="2400" height="1340" fetchpriority="high" decoding="async" alt="Cora Valadares, nutricionista (pessoa fictícia), na clínica, encostada num balcão de carvalho">
+      </div>
+      <div class="abertura__conteudo">
+        <div class="abertura__texto">
+          <p class="rotulo abertura__rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Nutrição clínica · São Paulo e on-line</p>
+          <h1 class="abertura__titulo"><span class="h1-linha">Um plano alimentar</span> <span class="h1-linha">feito a partir da</span> <span class="h1-linha sem-quebra">sua rotina.</span></h1>
+          <p class="abertura__apoio">Sem comer de 3 em 3 horas se essa não é a sua vida.<br class="so-largo"> Primeiro a gente entende o seu dia,<br class="so-largo"> depois monta o cardápio.</p>
+          <div class="abertura__botoes">
+            <a class="botao botao--claro botao--grande" href="#contato">Marcar consulta</a>
+            <a class="botao botao--contorno botao--grande" href="#diferenca">Ver como funciona</a>
+          </div>
+          <p class="abertura__registro"><span data-dado="profissao">Nutricionista</span> · <span data-dado="crn">CRN-0 00000 (exemplo)</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. A DIFERENÇA (cena presa à rolagem) -->
+    <section class="secao diferenca claro" id="diferenca" data-raiox-nome="A diferença" data-raiox="Cena presa à rolagem (ScrollTrigger pin + scrub) · Grade de 3 em 3 horas sobre a rotina, com os choques marcados · Os pontos deslizam para os intervalos da rotina, deixando um rastro, e viram 4 refeições · No celular, a mesma linha fica em pé">
+      <div class="grade diferenca__grade">
+        <header class="cabeca diferenca__cabeca">
+          <p class="rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>A diferença</p>
+          <h2 class="h2-maior" data-linhas>A dieta pronta não sabe como é o seu dia.</h2>
+          <p class="texto">Comer de 3 em 3 horas parece simples no papel. Veja o que acontece quando essa regra encontra um dia de verdade.</p>
+        </header>
+        <div class="diferenca__palco" data-palco>
+          <div class="diferenca__controles">
+            <div class="seletor" role="group" aria-label="Comparar a dieta pronta com o plano da Cora">
+              <i class="seletor__indicador" aria-hidden="true"></i>
+              <button type="button" class="seletor__botao" aria-pressed="true" data-estado="0">Dieta pronta</button>
+              <button type="button" class="seletor__botao" aria-pressed="false" data-estado="1">Plano da Cora</button>
+            </div>
+            <p class="diferenca__dica">Role para ver o plano da Cora.</p>
+            <ul class="diferenca__cores" aria-hidden="true">
+              <li class="diferenca__cor-choque"><i class="amostra amostra--choque"></i>Choque de horário</li>
+              <li class="diferenca__cor-refeicao"><span class="cor-a"><i class="amostra amostra--dieta"></i>Refeição da dieta pronta</span><span class="cor-b"><i class="amostra amostra--refeicao"></i>Refeição do plano da Cora</span></li>
+              <li><i class="amostra amostra--rotina"></i>Sua rotina</li>
+            </ul>
+          </div>
+          <div class="regua-cartao" data-cartao-dif data-raiox-item="Linha do dia · 6 pontos viram 4">
+            <p class="diferenca__exemplo">Exemplo: rotina de escritório, das 9h às 18h, com almoço às 12h15 e treino às 18h30.</p>
+            <div class="diferenca__regua" data-dif-h role="img" aria-label="Dieta de 3 em 3 horas sobre uma rotina de escritório: às 7h no trânsito, às 10h na reunião e às 19h no treino. No plano da Cora, 4 refeições: café às 6h15, antes do trânsito; almoço às 12h45, no intervalo; lanche às 18h15, antes do treino; jantar às 20h30, depois do treino."></div>
+            <div class="diferenca__regua-v" data-dif-v aria-hidden="true"></div>
+          </div>
+          <div class="diferenca__legendas">
+            <p class="legenda-grande" data-leg="a">Na dieta pronta, 3 das 6 refeições caem em cima do trânsito, da reunião e do treino.</p>
+            <p class="legenda-grande" data-leg="m">A Cora tira as refeições de cima do trânsito, da reunião e do treino.</p>
+            <p class="legenda-grande" data-leg="b">No plano da Cora, cada refeição cabe num intervalo do seu dia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. O PROCESSO, NO APLICATIVO (cena presa: as 4 etapas e as 4 rotinas no mesmo celular) -->
+    <section class="secao cena escuro" id="processo" data-raiox-nome="O processo" data-raiox="Celular de demonstração feito só com HTML e CSS, sem imagem · Cena presa à rolagem: cada etapa muda a tela do aplicativo · Reflexo do vidro e inclinação que andam com a rolagem · 4 rotinas de exemplo num arquivo de dados · Horários que trocam rolando dígito por dígito">
+      <span class="ancora" id="rotinas" aria-hidden="true"></span>
+      <div class="grade cena__grade">
+        <header class="cabeca cena__cabeca">
+          <p class="rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>O processo</p>
+          <h2 data-linhas><span class="quebra">Da primeira consulta</span> <span class="quebra">ao dia a dia.</span></h2>
+          <p class="texto">O plano chega num aplicativo e muda junto com você. Role para ver as quatro etapas.</p>
+        </header>
+        <div class="cena__palco" data-cena-palco>
+          <div class="cena__passos">
+            <ol class="passos" data-passos>
+              <li class="passo" data-passo="0"></li>
+              <li class="passo" data-passo="1"></li>
+              <li class="passo" data-passo="2"></li>
+              <li class="passo" data-passo="3"></li>
+            </ol>
+            <p class="aviso-cfn cena__aviso"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Os resultados variam de pessoa para pessoa.</p>
+          </div>
+          <div class="cena__app">
+            <div class="cena__rotinas">
+              <p class="rotulo cena__rotinas-rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Troque a rotina</p>
+              <div class="cena__botoes" role="group" aria-label="Rotinas de exemplo" data-botoes></div>
+              <p class="cena__frase" data-frase aria-live="polite"></p>
+            </div>
+            <div class="fone-lugar" data-fone-lugar>
+              <div class="fone" data-fone role="group" aria-label="Aplicativo de demonstração" data-raiox-item="Celular em HTML e CSS">
+                <div class="fone__tela">
+                  <div class="app__status" aria-hidden="true"><span>9:41</span><span class="app__icones"><span class="app__sinal"><i></i><i></i><i></i></span><span class="app__bateria"></span></span></div>
+                  <div class="app__topo"><span class="monograma monograma--app" aria-hidden="true">CV</span><span class="app__quem"><b>Seu plano</b><span data-dado="nome">Cora Valadares</span></span></div>
+                  <div class="app__titulo">
+                    <span class="app__titulos">
+                      <span class="app__troca" data-app-dia><span>1ª consulta</span><span>Terça-feira</span></span>
+                      <span class="app__troca app__troca--grande" data-app-titulo><span>Seu dia</span><span>Hoje</span></span>
+                    </span>
+                    <span class="app__chip" data-app-chip>Escritório</span>
+                  </div>
+                  <div class="app__corpo" data-app-corpo></div>
+                  <p class="app__meta" data-app-meta><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Você já sabe o que comer em cada horário.</p>
+                  <div class="app__folha" data-app-folha aria-hidden="true">
+                    <p class="app__folha-topo"><span class="monograma monograma--app">CV</span><span><b>Mensagens</b><span>Cora Valadares · semana 3</span></span></p>
+                    <p class="balao balao--eu" data-balao-eu></p>
+                    <p class="balao balao--cora" data-balao-cora></p>
+                  </div>
+                  <div class="app__abas" aria-hidden="true"><span class="is-ativa" data-aba="hoje">Hoje</span><span>Plano</span><span>Receitas</span><span data-aba="msg">Mensagens</span></div>
+                  <i class="fone__reflexo" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEM PRECISAR SER CHEF -->
+    <section class="secao receitas escuro" id="receitas" data-raiox-nome="Sem precisar ser chef" data-raiox="Fotos geradas no Nano Banana Pro (Magnific) · Fotos que se revelam por máscara (clip-path) · Números que rolam dígito por dígito">
+      <div class="grade">
+        <header class="cabeca cabeca--dividida receitas__cabeca">
+          <div class="cabeca__esq">
+            <p class="rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Sem precisar ser chef</p>
+            <h2 data-linhas>Comida de casa, com o tempo que você tem.</h2>
+          </div>
+          <p class="texto cabeca__dir">Ingrediente do mercado do bairro e preparo curto. Nada de receita de chef.</p>
+        </header>
+        <div class="receitas__grade">
+          <article class="receita">
+            <figure class="receita__foto" data-revela><img src="assets/img/marmitas.webp" width="1200" height="1518" alt="Marmitas de vidro com arroz, feijão, frango e legumes" loading="lazy" decoding="async"></figure>
+            <p class="receita__quando"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Domingo à tarde</p>
+            <h3 class="titulo-cartao">Marmitas da semana</h3>
+            <p class="receita__texto">Cinco almoços prontos numa tarde, sem repetir o mesmo prato todo dia.</p>
+            <dl class="fichas">
+              <div><dt>preparo</dt><dd data-rola>1h30</dd></div>
+              <div><dt>ingredientes</dt><dd data-rola>10</dd></div>
+              <div><dt>almoços</dt><dd data-rola>5</dd></div>
+            </dl>
+          </article>
+          <article class="receita">
+            <figure class="receita__foto" data-revela><img src="assets/img/prato-brasileiro.webp" width="1400" height="1400" alt="Prato com arroz, feijão, peixe grelhado, salada e abacate" loading="lazy" decoding="async"></figure>
+            <p class="receita__quando"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Dia de semana, antes do almoço</p>
+            <h3 class="titulo-cartao">Prato do dia a dia</h3>
+            <p class="receita__texto">Arroz, feijão, peixe, alface, tomate, cenoura, abacate e limão. O básico bem feito.</p>
+            <dl class="fichas">
+              <div><dt>preparo</dt><dd data-rola>35 min</dd></div>
+              <div><dt>ingredientes</dt><dd data-rola>8</dd></div>
+              <div><dt>porções</dt><dd data-rola>4</dd></div>
+            </dl>
+          </article>
+          <article class="receita">
+            <figure class="receita__foto" data-revela><img src="assets/img/feira.webp" width="1200" height="1490" alt="Banca de feira com tomate, cenoura, folhas e frutas" loading="lazy" decoding="async"></figure>
+            <p class="receita__quando"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Sábado de manhã</p>
+            <h3 class="titulo-cartao">Lista de compras pronta</h3>
+            <p class="receita__texto">A lista sai do seu plano, separada por banca. É chegar, pegar e voltar para casa.</p>
+            <dl class="fichas">
+              <div><dt>itens</dt><dd data-rola>12</dd></div>
+              <div><dt>na feira</dt><dd data-rola>40 min</dd></div>
+              <div><dt>lista por semana</dt><dd data-rola>1</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOBRE A CORA -->
+    <section class="secao sobre claro" id="sobre" data-raiox-nome="Sobre a Cora" data-raiox="Foto institucional da mesma clínica da abertura, recortada só com CSS (object-position) · Foto que se revela por máscara (clip-path)">
+      <div class="grade sobre__grade">
+        <figure class="sobre__foto" data-revela><img src="assets/img/abertura-clinica-b-1600.webp" srcset="assets/img/abertura-clinica-b-1600.webp 1600w, assets/img/abertura-clinica-b-2400.webp 2400w" sizes="(max-width: 767px) 100vw, 45vw" width="2400" height="1340" alt="Cora Valadares, nutricionista (pessoa fictícia), sentada na mesa do consultório, perto da janela" loading="lazy" decoding="async"></figure>
+        <div class="sobre__texto">
+          <p class="rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Sobre a Cora</p>
+          <h2 data-linhas><span class="quebra">Uma nutricionista</span> <span class="quebra">que começa pela</span> <span class="quebra">sua agenda.</span></h2>
+          <p class="texto">Cora Valadares atende em São Paulo e on-line. Na primeira consulta, ela quer saber como é a sua semana antes de falar de cardápio.</p>
+          <dl class="sobre__fatos">
+            <div><dt>Formação</dt><dd>Nutrição, com pós em nutrição clínica (exemplo)</dd></div>
+            <div><dt>Atende desde</dt><dd>2012 (exemplo)</dd></div>
+            <div><dt>Consulta</dt><dd>1 hora, presencial ou on-line</dd></div>
+            <div><dt>Retorno</dt><dd>por volta de 60 dias</dd></div>
+          </dl>
+          <p class="rotulo sobre__sub">Atende</p>
+          <ul class="sobre__lista">
+            <li><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Adultos com rotina corrida</li>
+            <li><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Quem treina</li>
+            <li><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg><span>Gestantes, junto com o <span class="sem-quebra">pré-natal</span></span></li>
+            <li><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Famílias com crianças</li>
+          </ul>
+          <p class="sobre__registro"><span data-dado="profissao">Nutricionista</span> · <span data-dado="crn">CRN-0 00000 (exemplo)</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DÚVIDAS -->
+    <section class="secao duvidas claro areia" id="duvidas" data-raiox-nome="Dúvidas" data-raiox="Perguntas com details nativo, que abrem com altura e opacidade (GSAP) · Título que acompanha a leitura (position: sticky)">
+      <div class="grade duvidas__grade">
+        <header class="cabeca duvidas__cabeca">
+          <p class="rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Dúvidas</p>
+          <h2 data-linhas>Dúvidas antes de marcar.</h2>
+          <p class="aviso-cfn duvidas__aviso"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Os resultados variam de pessoa para pessoa.</p>
+          <a class="botao botao--linha duvidas__botao" href="#" data-whats>Perguntar no WhatsApp</a>
+        </header>
+        <div class="duvidas__lista">
+          <details><summary>Vou ter que comer de 3 em 3 horas?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Não, se essa não for a sua rotina. Os horários saem do seu dia: podem ser 3, 4 ou 5 refeições, do jeito que couber.</p></div></details>
+          <details><summary>Vou ter que cortar tudo o que eu gosto?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Não. O plano começa pelo que você já come e gosta, e muda aos poucos o que faz sentido mudar.</p></div></details>
+          <details><summary>Quanto eu vou emagrecer?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Não existe número prometido. O plano cuida da sua rotina e da sua saúde, e os resultados variam de pessoa para pessoa.</p></div></details>
+          <details><summary>Preciso saber cozinhar?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Não. As receitas usam ingrediente do mercado do bairro e levam de 15 a 40 minutos. Também tem a opção de marmita para a semana.</p></div></details>
+          <details><summary>Atende on-line?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Sim. A consulta on-line tem a mesma duração, e as medidas são orientadas por vídeo.</p></div></details>
+          <details><summary>Preciso levar exames?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Se tiver exames recentes, leve. Se não tiver, a consulta acontece do mesmo jeito.</p></div></details>
+          <details><summary>Quanto custa a consulta?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Os valores estão no WhatsApp. Antes de marcar, você recebe por escrito o que está incluído.</p></div></details>
+          <details><summary>Tem retorno?<i class="mais" aria-hidden="true"></i></summary><div class="resposta"><p>Tem, por volta de 60 dias depois. Entre a consulta e o retorno, os ajustes acontecem pelo aplicativo.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MARCAR CONSULTA -->
+    <section class="secao contato escuro" id="contato" data-raiox-nome="Marcar consulta" data-raiox="Formulário de demonstração: confirma só na tela, nada é enviado · O campo pergunta a rotina, o mesmo assunto da abertura">
+      <div class="grade contato__grade">
+        <div class="contato__texto">
+          <p class="rotulo"><svg class="rotulo__marca" viewBox="0 0 24 8" aria-hidden="true"><use href="#marca" width="24" height="8"/></svg>Marcar consulta</p>
+          <h2 data-linhas>Me conte como é o seu dia hoje.</h2>
+          <p class="texto">Eu respondo com os horários livres e o que entra na consulta. Valores no WhatsApp.</p>
+          <a class="botao botao--claro botao--grande contato__whats" href="#" data-whats>WhatsApp <span class="sem-quebra" data-dado="whats">(00) 00000-0000</span></a>
+          <dl class="contato__fatos">
+            <div><dt>Atendimento</dt><dd>segunda a sexta, das 8h às 19h</dd></div>
+            <div><dt>Onde</dt><dd>São Paulo, no consultório, e on-line</dd></div>
+          </dl>
+        </div>
+        <form class="contato__form final__form" data-form method="dialog" novalidate>
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="off" required></label>
+          <label class="campo"><span>WhatsApp</span><input name="whats" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="off" required></label>
+          <fieldset class="escolha"><legend>Como prefere</legend>
+            <label><input type="radio" name="modo" value="presencial" checked><span>Presencial</span></label>
+            <label><input type="radio" name="modo" value="on-line"><span>On-line</span></label>
+          </fieldset>
+          <label class="campo"><span>Como é o seu dia hoje?</span><textarea name="dia" rows="3" placeholder="Ex.: acordo 6h30, almoço 12h30 no trabalho, treino às 19h"></textarea></label>
+          <button class="botao botao--escuro botao--grande botao--cheio" type="submit">Simular pedido</button>
+          <p class="contato__aviso">Use apenas dados fictícios. Este formulário não envia nem salva informações.</p>
+          <div class="contato__ok" hidden role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape escuro">
+    <div class="grade rodape__grade">
+      <div class="rodape__esq">
+        <p class="rodape__nome" data-dado="nome">Cora Valadares</p>
+        <p><span data-dado="profissao">Nutricionista</span> · <span data-dado="crn">CRN-0 00000 (exemplo)</span></p>
+        <p data-dado="cidade">São Paulo · consultório e on-line</p>
+        <p>WhatsApp <span class="sem-quebra" data-dado="whats">(00) 00000-0000</span></p>
+      </div>
+      <div class="rodape__dir">
+        <p>Os resultados variam de pessoa para pessoa. Valores da consulta no WhatsApp.</p>
+        <p>Marca, pessoa e números fictícios. Página de demonstração. Imagens geradas com IA. O aplicativo mostrado é uma demonstração feita em código.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="aviso" hidden role="status"></div>
+</body>
+</html>

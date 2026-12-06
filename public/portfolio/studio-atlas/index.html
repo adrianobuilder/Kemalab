@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>Studio Atlas · Arquitetura contemporânea</title>
+ <meta name="description" content="Studio Atlas, um conceito de arquitetura contemporânea no portfólio da KemaLab. Explore estudos residenciais, interiores e espaços culturais.">
+ <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#191b18">
+ <link rel="icon" href="atlas.svg" type="image/svg+xml">
+ <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="atlas.css">
+ <script src="atlas.js" defer></script>
+</head>
+<body>
+ <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+ <header class="header">
+  <div class="frame nav">
+   <a class="wordmark" href="#inicio" aria-label="Studio Atlas, início"><span class="mark" aria-hidden="true"></span><span>Studio <strong>Atlas</strong></span></a>
+   <button type="button" class="menu" aria-expanded="false" aria-controls="navegacao">Menu <span aria-hidden="true">＋</span></button>
+   <nav id="navegacao" aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#estudio">O estúdio</a><a href="#processo">Processo</a></nav>
+   <a class="nav-cta" href="#contato">Iniciar projeto</a>
+  </div>
+ </header>
+ <main id="conteudo">
+  <section id="inicio" class="hero" aria-labelledby="titulo">
+   <div class="hero-media"><img src="atlas-hero.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+   <div class="hero-shade"></div>
+   <div class="frame hero-copy">
+    <p class="label hero-tag"><span></span> Arquitetura contemporânea</p>
+    <h1 id="titulo">Espaços que<br>mudam o jeito<br><em>de habitar.</em></h1>
+    <p class="hero-deck">Projetos residenciais, interiores e espaços culturais. Desenhados a partir da luz, da matéria e da vida de quem os ocupa.</p>
+    <a class="button button-gold" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+   </div>
+   <div class="frame hero-footer"><span>BRASIL · ESTÚDIO CONCEITUAL</span><span>01 / STUDIO ATLAS</span></div>
+  </section>
+
+  <section class="section works" id="projetos" aria-labelledby="p-title">
+   <div class="frame">
+    <div class="label eyebrow reveal"><span>01</span> Arquivo de projetos</div>
+    <div class="section-intro reveal"><h2 id="p-title">Três maneiras<br> de <em>ocupar.</em></h2><p>Uma casa voltada para o pátio, um interior que respira e um pavilhão aberto à cidade. Três estudos conceituais do Atlas.</p></div>
+    <div class="project-picker reveal" aria-label="Filtrar por tipo de projeto" role="group" hidden>
+     <button type="button" aria-pressed="true" data-filter="todos">Todos</button><button type="button" aria-pressed="false" data-filter="residencial">Residencial</button><button type="button" aria-pressed="false" data-filter="interiores">Interiores</button><button type="button" aria-pressed="false" data-filter="cultural">Cultural</button>
+    </div>
+    <p class="sr-only" id="gallery-status" aria-live="polite"></p>
+    <div class="projects reveal">
+     <article class="project featured" data-type="residencial" data-title="Casa da Sombra" data-description="A casa se organiza ao redor de um pátio e de um espelho d’água. Uma cobertura horizontal cria sombra; grandes vãos permitem que o jardim participe da vida dentro da casa. A materialidade parte do concreto aparente, da madeira e da vegetação.">
+      <img src="casa.webp" alt="Casa conceitual de concreto voltada para um espelho d’água e cercada de vegetação" width="760" height="504" loading="lazy">
+      <div class="project-text"><p class="label">01 / Residencial</p><h3>Casa da Sombra</h3><p>Uma cobertura que desenha a sombra e um pátio que organiza a casa.</p><button type="button" class="text-button" data-open>Ver projeto <span class="sr-only">Casa da Sombra</span></button></div>
+     </article>
+     <article class="project" data-type="interiores" data-title="Entre Planos" data-description="Um apartamento reorganizado por planos de concreto e madeira. A intervenção retira divisões desnecessárias, abre o eixo de luz e usa a marcenaria para guardar sem ocupar o centro da sala.">
+      <img src="interiores.webp" alt="Interior conceitual com planos de concreto, madeira e um sofá verde-oliva" width="760" height="504" loading="lazy">
+      <div class="project-text"><p class="label">02 / Interiores</p><h3>Entre Planos</h3><p>Menos divisões, mais continuidade entre salas e luz natural.</p><button type="button" class="text-button" data-open>Ver projeto <span class="sr-only">Entre Planos</span></button></div>
+     </article>
+     <article class="project" data-type="cultural" data-title="Pavilhão do Pátio" data-description="Um pavilhão cultural sem frente única. Seu percurso coberto atravessa o conjunto e encontra um pátio pensado para exposições e encontros. Os pilares criam o ritmo do caminho e deixam as bordas permeáveis.">
+      <img src="pavilhao.webp" alt="Pavilhão conceitual com colunata de concreto, praça aberta e uma árvore escultural" width="760" height="504" loading="lazy">
+      <div class="project-text"><p class="label">03 / Cultural</p><h3>Pavilhão do Pátio</h3><p>Uma galeria coberta entre a rua e um pátio de encontros.</p><button type="button" class="text-button" data-open>Ver projeto <span class="sr-only">Pavilhão do Pátio</span></button></div>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <section class="studio" id="estudio" aria-labelledby="s-title">
+   <div class="studio-media"><img src="estudio.webp" alt="Mesa de projeto com maquete arquitetônica de concreto, desenhos e amostras de materiais" width="760" height="504" loading="lazy"><span class="label">Luz / escala / matéria</span></div>
+   <div class="studio-copy">
+    <div class="label eyebrow reveal"><span>02</span> O estúdio</div>
+    <h2 class="reveal" id="s-title">O lugar vem<br><em>primeiro.</em></h2>
+    <p class="reveal">Antes de desenhar a forma, o Atlas observa como a luz atravessa o terreno, o que já existe ali e quais rotinas o espaço precisa acomodar.</p>
+    <p class="reveal">Os materiais fazem parte dessa conversa: concreto, madeira e pedra entram onde sua textura, sombra e envelhecimento têm algo a acrescentar.</p>
+   </div>
+  </section>
+
+  <section class="section process" id="processo" aria-labelledby="proc-title">
+   <div class="frame"><div class="label eyebrow reveal"><span>03</span> Processo</div>
+    <div class="section-intro reveal"><h2 id="proc-title">Do terreno<br> ao <em>detalhe.</em></h2><p>Três etapas para decidir o que vale levar adiante antes de avançar para a próxima.</p></div>
+    <ol class="process-grid reveal">
+     <li><span class="label">01 / Escuta</span><h3>Ler o lugar</h3><p>Briefing, leitura do espaço e definição das prioridades do projeto.</p></li>
+     <li><span class="label">02 / Estudo</span><h3>Testar a ideia</h3><p>Plantas, materiais e volumes em estudo para comparar alternativas.</p></li>
+     <li><span class="label">03 / Projeto</span><h3>Detalhar</h3><p>Desenhos e decisões técnicas que traduzem a ideia em um projeto executável.</p></li>
+    </ol>
+   </div>
+  </section>
+
+  <section class="section contact" id="contato" aria-labelledby="c-title">
+   <div class="frame contact-grid">
+    <div class="reveal">
+     <div class="label eyebrow"><span>04</span> Primeiro contato</div>
+     <h2 id="c-title">Vamos partir<br>de um <em>lugar.</em></h2>
+     <p class="contact-deck">Se você já tem um espaço em mente, comece pelo tipo de projeto, pela área aproximada e pela etapa em que está.</p>
+     <p class="contact-note">Nesta demonstração, o briefing não é enviado. Não é necessário informar nome, telefone ou e-mail.</p>
+    </div>
+    <form class="brief reveal" id="briefing" method="dialog" autocomplete="off">
+     <h3>Esboce seu briefing</h3>
+     <label for="tipo">Tipo de projeto</label>
+     <select id="tipo" required><option value="">Selecione</option><option value="residencial">Residencial</option><option value="interiores">Interiores</option><option value="cultural">Cultural</option><option value="outro">Outro</option></select>
+     <div class="form-row">
+      <div><label for="area">Área aproximada</label><select id="area" required><option value="">Selecione</option><option>Até 100 m²</option><option>101 a 250 m²</option><option>Acima de 250 m²</option><option>Ainda não sei</option></select></div>
+      <div><label for="etapa">Etapa atual</label><select id="etapa" required><option value="">Selecione</option><option>Tenho um imóvel ou terreno</option><option>Estou procurando um espaço</option><option>Tenho uma ideia inicial</option></select></div>
+     </div>
+     <button class="button button-gold" id="gerar" type="submit" disabled>Simular pedido de orçamento</button>
+     <noscript><p>Ative o JavaScript para experimentar a simulação.</p></noscript>
+    </form>
+   </div>
+  </section>
+ </main>
+
+ <dialog id="projeto-dialog" aria-labelledby="projeto-titulo">
+  <div class="dialog-top"><p class="label" id="projeto-label"></p><form method="dialog"><button class="close" aria-label="Fechar projeto" autofocus>×</button></form></div>
+  <img id="projeto-foto" alt="" width="760" height="504">
+  <div class="dialog-copy"><h2 id="projeto-titulo"></h2><p id="projeto-descricao"></p><a href="#contato" class="button button-dark" id="escolher">Iniciar um projeto assim</a></div>
+ </dialog>
+ <dialog id="brief-dialog" aria-labelledby="brief-titulo">
+  <div class="dialog-copy">
+   <p class="label">Briefing de demonstração</p><h2 id="brief-titulo">Ponto de partida.</h2><p id="brief-resumo"></p><p>Nenhum pedido foi enviado e nenhum dado foi salvo.</p>
+   <form method="dialog"><button class="button button-dark" autofocus>Fechar</button></form>
+  </div>
+ </dialog>
+ <footer class="footer"><div class="frame">
+  <a class="wordmark" href="#inicio" aria-label="Studio Atlas, início"><span class="mark" aria-hidden="true"></span><span>Studio <strong>Atlas</strong></span></a>
+  <p>Estúdio fictício. Projetos e imagens conceituais criados para o portfólio da KemaLab.</p>
+  <a href="/#projetos">Voltar ao portfólio da KemaLab</a>
+ </div></footer>
+</body>
+</html>
