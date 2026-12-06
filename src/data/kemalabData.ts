@@ -16,7 +16,7 @@ export interface NavChapter {
 
 export const NAV_CHAPTERS: NavChapter[] = [
   { id: 'hero', label: 'INÍCIO', menuIndex: '01', menuLabel: 'Início', target: 'top' },
-  { id: 'portfolio', label: 'PORTFÓLIO', menuIndex: '02', menuLabel: 'Portfólio & Cases', target: 'portfolio' },
+  { id: 'portfolio', label: 'PORTFÓLIO', menuIndex: '02', menuLabel: 'Portfólio & Cases', target: '#projetos' },
   { id: 'resultados', label: 'RESULTADOS', menuIndex: '03', menuLabel: 'Resultados & Depoimentos', target: '#resultados' },
   { id: 'engenharia', label: 'SOLUÇÕES', menuIndex: '04', menuLabel: 'Soluções, Serviços & Stack', target: '#engenharia' },
   { id: 'processo', label: 'PROCESSO', menuIndex: '05', menuLabel: 'Processo & O Estúdio', target: '#processo' },
@@ -38,6 +38,8 @@ export interface PortfolioCase {
   architecture: string;
   deliverables: string[];
   whatsappPrompt: string;
+  demoUrl?: string;
+  previewOnly?: boolean;
 }
 
 export const PORTFOLIO_CASES: Record<'kfit' | 'aurum' | 'atlas' | 'veloflow', PortfolioCase> = {
@@ -61,30 +63,32 @@ export const PORTFOLIO_CASES: Record<'kfit' | 'aurum' | 'atlas' | 'veloflow', Po
     title: 'Clínica Aurum',
     category: 'Site Institucional · Odontologia Estética',
     year: '2026',
-    metric: '3,4x mais agendamentos qualificados',
-    image: '/src/assets/images/case_aurum_mockup_1795982210481.jpg',
-    alt: 'Apresentação editorial do site institucional da Clínica Aurum em monitor minimalista',
+    metric: 'Demonstração navegável',
+    image: '/portfolio/clinica-aurum/consultorio.webp',
+    alt: 'Prévia do site da Clínica Aurum com consultório odontológico ilustrativo',
     summary:
-      'Site institucional editorial criado para posicionar a clínica no segmento de alto padrão em São Paulo, unindo direção de arte serena, prova clínica e triagem direta no WhatsApp.',
+      'Site conceitual de uma clínica odontológica, com direção editorial, abertura cinematográfica e um jeito de agendar sem perguntas desnecessárias.',
     architecture:
-      'Carregamento sub-segundo em mobile e desktop, SEO local estruturado para buscas de alto valor no Google e fluxo direto de pré-agendamento.',
-    deliverables: ['Site Institucional Autoral', 'Copywriting de Conversão', 'SEO Local São Paulo'],
-    whatsappPrompt: 'Olá, Agência KemaLab! Vi o case Clínica Aurum no portfólio e quero um site institucional de alto padrão para meu negócio.',
+      'Navegação por seções, transições que respeitam a preferência por movimento reduzido e um agendamento simulado sem coleta ou envio de dados.',
+    deliverables: ['Tratamentos e perguntas frequentes', 'Agendamento interativo simulado', 'Layout responsivo'],
+    whatsappPrompt: 'Olá, KemaLab! Vi a demonstração da Clínica Aurum e gostaria de conversar sobre um site para meu negócio.',
+    demoUrl: '/portfolio/clinica-aurum/index.html',
   },
   atlas: {
     id: 'atlas',
     title: 'Studio Atlas',
-    category: 'Site Institucional · Arquitetura Contemporânea',
+    category: 'Landing Page · Arquitetura Contemporânea',
     year: '2026',
-    metric: '99/100 Performance · Core Web Vitals',
-    image: '/src/assets/images/case_atlas_mockup_1795982209570.jpg',
-    alt: 'Site institucional minimalista do Studio Atlas com linhas douradas e fotografia arquitetônica',
+    metric: 'Demonstração navegável',
+    image: '/portfolio/studio-atlas/atlas-hero.webp',
+    alt: 'Residência conceitual de concreto, vegetação e espelho d’água na abertura do Studio Atlas',
     summary:
-      'Site institucional de rigor editorial desenhado para valorizar obras residenciais e corporativas com grid preciso, navegação leve e captação qualificada de novos projetos.',
+      'Landing page de um estúdio de arquitetura contemporânea. Três estudos conceituais apresentam diferentes escalas, da casa ao pavilhão cultural.',
     architecture:
-      'Imagens otimizadas com carregamento progressivo, SEO técnico completo e integração direta dos formulários de orçamento com o funil comercial.',
-    deliverables: ['Site Institucional Editorial', 'Galeria de Obras Otimizada', 'Captação Integrada ao CRM'],
-    whatsappPrompt: 'Olá, Agência KemaLab! Vi o case Studio Atlas no portfólio e quero elevar o posicionamento digital da minha marca.',
+      'Abertura cinematográfica, galeria com filtros e detalhes dos projetos, e um briefing simulado que não pede dados pessoais nem envia informações.',
+    deliverables: ['Galeria de projetos', 'Briefing simulado', 'Layout responsivo'],
+    whatsappPrompt: 'Olá, KemaLab! Vi o Studio Atlas no portfólio e gostaria de conversar sobre uma landing page.',
+    demoUrl: '/portfolio/studio-atlas/index.html',
   },
   veloflow: {
     id: 'veloflow',

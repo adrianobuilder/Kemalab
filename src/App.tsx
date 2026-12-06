@@ -13,6 +13,7 @@ import { LegalDocumentPage } from './components/LegalDocumentPage';
 import { LightboxModal } from './components/LightboxModal';
 import { MenuOverlay } from './components/MenuOverlay';
 import { Navbar } from './components/Navbar';
+import { PortfolioShowcase } from './components/PortfolioShowcase';
 import { ProcessStudioSection } from './components/ProcessStudioSection';
 import { ProofMetricsSection } from './components/ProofMetricsSection';
 import { ServicesStackSection } from './components/ServicesStackSection';
@@ -50,9 +51,11 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [strataStep, setStrataStep] = useState<0 | 1 | 2>(0);
   const [activeCase, setActiveCase] = useState<PortfolioCase | null>(null);
+  const closeActiveCase = useCallback(() => setActiveCase(null), []);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [autostart, setAutostart] = useState(false);
+  const previousPortfolio = new URLSearchParams(window.location.search).get('portfolio') === 'anterior';
 
   const progressRailRef = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
@@ -120,7 +123,7 @@ export default function App() {
         return;
       }
 
-      if (target === 'portfolio') {
+      if (target === 'portfolio' || (target === '#projetos' && !previousPortfolio)) {
         const trackEl = document.getElementById('cinema-dive-track');
         if (trackEl) {
           const maxDiveScroll = Math.max(1, trackEl.offsetHeight - window.innerHeight);
@@ -135,8 +138,14 @@ export default function App() {
         window.scrollTo({ top, behavior });
       }
     },
-    [reducedMotion]
+    [reducedMotion, previousPortfolio]
   );
+
+  useEffect(() => {
+    if (route !== 'home' || window.location.hash !== '#projetos') return;
+    const frame = window.requestAnimationFrame(() => scrollToHomeTarget('#projetos', true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [route, scrollToHomeTarget]);
 
   const openLegalPage = useCallback((page: LegalPageId) => {
     const nextPath = getRoutePath(page);
@@ -247,7 +256,7 @@ export default function App() {
       if (activeBand) {
         if (activeBand.id === 'cinema-dive-track') {
           chapterId = diveProgressRef.current >= 0.62 ? 'portfolio' : 'hero';
-        } else if (activeBand.id === 'resultados') {
+        } else if (activeBand.id === 'resultados' || activeBand.id === 'projetos') {
           chapterId = 'portfolio';
         } else if (activeBand.id === 'engenharia' || activeBand.id === 'servicos') {
           chapterId = 'engenharia';
@@ -332,10 +341,12 @@ export default function App() {
               }}
               onExploreDive={() => navigateToTarget('portfolio')}
               onOpenCase={setActiveCase}
+              previousPortfolio={previousPortfolio}
               onContinueDown={() => navigateToTarget('#resultados')}
             />
 
             {/* Act 2: Consolidated Specialist Agency Flagship Sections */}
+            {previousPortfolio && <PortfolioShowcase />}
             <ProofMetricsSection reducedMotion={reducedMotion} />
 
             <StrataChapter
@@ -377,7 +388,7 @@ export default function App() {
       <LightboxModal
         activeCase={activeCase}
         reducedMotion={reducedMotion}
-        onClose={() => setActiveCase(null)}
+        onClose={closeActiveCase}
       />
 
       <AnimatePresence>

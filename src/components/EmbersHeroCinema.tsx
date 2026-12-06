@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_CASES, type PortfolioCase } from '../data/kemalabData';
+import { PORTFOLIO_DEMOS, PORTFOLIO_DEMO_FEATURES } from '../data/portfolioDemos';
 import { clamp, stepCriticallyDampedSpring, type SpringState } from '../utils/choreography';
 import {
   EMBERS_ASSETS,
@@ -19,6 +20,7 @@ interface EmbersHeroCinemaProps {
   onExploreDive: () => void;
   onOpenCase: (item: PortfolioCase) => void;
   onContinueDown: () => void;
+  previousPortfolio: boolean;
 }
 
 const FEATURED_SHOWCASE_CASES: PortfolioCase[] = [
@@ -27,6 +29,31 @@ const FEATURED_SHOWCASE_CASES: PortfolioCase[] = [
   PORTFOLIO_CASES.atlas,
 ];
 
+const FULL_SHOWCASE: PortfolioCase[] = [
+  ...PORTFOLIO_DEMOS.map((project): PortfolioCase => ({
+    id: project.id,
+    title: project.title,
+    category: project.type,
+    year: '2026',
+    metric: 'Demonstração navegável',
+    image: project.image,
+    alt: `Prévia da página de abertura do site ${project.title}`,
+    summary: project.description,
+    architecture: 'Demonstração com uma marca fictícia. Os formulários e contatos são simulados.',
+    deliverables: PORTFOLIO_DEMO_FEATURES[project.id],
+    whatsappPrompt: `Olá, KemaLab! Vi o projeto ${project.title} e gostaria de conversar sobre um site para meu negócio.`,
+    demoUrl: project.link,
+  })),
+  PORTFOLIO_CASES.aurum,
+  PORTFOLIO_CASES.atlas,
+  ...Object.values(PORTFOLIO_CASES)
+    .filter((project) => !project.demoUrl)
+    .map((project): PortfolioCase => ({
+      ...project,
+      metric: 'Prévia visual',
+      previewOnly: true,
+    })),
+];
 function cancelAllAnimations(el: HTMLElement | null): void {
   if (!el || typeof el.getAnimations !== 'function') return;
   for (const anim of el.getAnimations()) {
@@ -62,6 +89,7 @@ export function EmbersHeroCinema({
   onExploreDive,
   onOpenCase,
   onContinueDown,
+  previousPortfolio,
 }: EmbersHeroCinemaProps) {
   const [moundsUrl, setMoundsUrl] = useState<string>(EMBERS_ASSETS.moundsCutout);
   const [introStarted, setIntroStarted] = useState<boolean>(reducedMotion || autostart);
@@ -85,6 +113,33 @@ export function EmbersHeroCinema({
   const s2BodyRef = useRef<HTMLParagraphElement>(null);
   const s2ArrowRef = useRef<HTMLButtonElement>(null);
   const s2CardRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const [galleryEdges, setGalleryEdges] = useState({ start: true, end: false });
+  const showcaseCases = previousPortfolio ? FEATURED_SHOWCASE_CASES : FULL_SHOWCASE;
+  const updateGalleryEdges = useCallback(() => {
+    const el = showcaseRef.current;
+    if (!el) return;
+    const start = el.scrollLeft < 4;
+    const end = el.scrollWidth - el.clientWidth - el.scrollLeft < 4;
+    setGalleryEdges((prev) => prev.start === start && prev.end === end ? prev : { start, end });
+  }, []);
+  useEffect(() => {
+    if (previousPortfolio || !showcaseRef.current) return;
+    const observer = new ResizeObserver(updateGalleryEdges);
+    observer.observe(showcaseRef.current);
+    return () => observer.disconnect();
+  }, [previousPortfolio, updateGalleryEdges]);
+  const slideGallery = (direction: number) => {
+    const el = showcaseRef.current;
+    const card = el?.firstElementChild;
+    if (!el || !card) return;
+    const gap = Number.parseFloat(window.getComputedStyle(el).columnGap) || 0;
+    el.scrollBy({
+      left: (card.getBoundingClientRect().width + gap) * direction,
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    });
+  };
 
   const introDoneRef = useRef<boolean>(reducedMotion || autostart);
   const hiResLoadedRef = useRef<boolean>(hiResLoaded);
@@ -365,6 +420,7 @@ export function EmbersHeroCinema({
         s2WrapRef.current.style.visibility = s2Vis ? 'visible' : 'hidden';
         s2WrapRef.current.style.pointerEvents = dive.s2Interactive ? 'auto' : 'none';
         s2WrapRef.current.setAttribute('aria-hidden', dive.s2Interactive ? 'false' : 'true');
+        s2WrapRef.current.inert = !dive.s2Interactive;
       }
 
       if (s2TitleRef.current) {
@@ -387,8 +443,9 @@ export function EmbersHeroCinema({
 
       s2CardRefs.current.forEach((el, idx) => {
         if (!el) return;
-        const y = reducedMotion ? 0 : dive.s2CardYs[idx] ?? 0;
-        const op = dive.s2CardOpacities[idx] ?? 0;
+        const beat = Math.min(idx, dive.s2CardOpacities.length - 1);
+        const y = reducedMotion ? 0 : dive.s2CardYs[beat] ?? 0;
+        const op = dive.s2CardOpacities[beat] ?? 0;
         el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
         el.style.opacity = op.toFixed(3);
       });
@@ -568,18 +625,33 @@ export function EmbersHeroCinema({
             <span className="embers-s2-continue-label">Resultados &amp; Processo ↓</span>
           </button>
 
-          <div className="embers-s2-cards" role="list" aria-label="Cases em destaque da Agência KemaLab">
-            {FEATURED_SHOWCASE_CASES.map((item, idx) => (
+          <div className={previousPortfolio ? 'embers-portfolio-previous' : 'embers-portfolio-gallery'}>
+            {!previousPortfolio && (
+              <div className="embers-portfolio-toolbar">
+                <p><strong>Portfólio</strong><span>{showcaseCases.length} projetos</span></p>
+                <div className="embers-portfolio-controls">
+                  <button type="button" aria-label="Projetos anteriores" disabled={galleryEdges.start} onClick={() => slideGallery(-1)}>‹</button>
+                  <button type="button" aria-label="Próximos projetos" disabled={galleryEdges.end} onClick={() => slideGallery(1)}>›</button>
+                </div>
+              </div>
+            )}
+          <div
+            className={`embers-s2-cards${previousPortfolio ? '' : ' embers-s2-cards--scroll'}`}
+            role="group"
+            aria-label="Projetos da Agência KemaLab"
+            ref={showcaseRef}
+            onScroll={previousPortfolio ? undefined : updateGalleryEdges}
+          >
+            {showcaseCases.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
-                role="listitem"
                 ref={(el) => {
                   s2CardRefs.current[idx] = el;
                 }}
                 className="embers-card"
                 onClick={() => onOpenCase(item)}
-                aria-label={`Abrir detalhes do case ${item.title}`}
+                aria-label={`Abrir detalhes de ${item.title}`}
               >
                 <span
                   className="embers-card-img"
@@ -594,6 +666,7 @@ export function EmbersHeroCinema({
                 </span>
               </button>
             ))}
+          </div>
           </div>
         </div>
       </section>

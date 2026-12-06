@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estúdio Cal · Arquitetura de interiores</title>
+<meta name="description" content="Estúdio Cal, arquitetura de interiores de Lívia Arantes em São Paulo. Página de demonstração com marca fictícia.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1724">
+<meta name="format-detection" content="telephone=no">
+<!-- DEPLOY STEP: trocar pelo endereço no ar -->
+<meta property="og:title" content="Estúdio Cal · Arquitetura de interiores">
+<meta property="og:description" content="Entre. A casa acende do seu jeito. Página de demonstração com marca fictícia.">
+<meta property="og:image" content="assets/img/abertura-fim.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1724'/%3E%3Cg fill='%23ECE3D4'%3E%3Cpath fill-rule='evenodd' d='M5 5h22v22H5z M16 9.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/abertura-poster.webp" media="(min-width: 721px)">
+<link rel="stylesheet" href="vendor/lenis/lenis.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/secoes.css">
+<link rel="stylesheet" href="assets/css/efeitos.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body class="na-abertura">
+  <aside aria-label="Aviso de demonstração" style="position:fixed;z-index:9999;inset:auto 0 0;background:#1b1713;color:#fff7ef;text-align:center;padding:8px 12px max(8px,env(safe-area-inset-bottom));font:600 13px/1.4 system-ui;">Site de demonstração · marca fictícia · <a href="/#projetos" style="color:inherit;text-decoration:underline">Voltar à KemaLab</a></aside>
+<a class="pular" href="#main">Pular para o conteúdo</a>
+
+<!-- camada fixa: a luz do cobogó que atravessa a página -->
+<div class="luz-cobogo" aria-hidden="true"><div class="luz-cobogo__padrao"></div></div>
+<div class="grao" aria-hidden="true"></div>
+
+<header class="nav" data-nav>
+  <a class="nav__marca" href="#topo" aria-label="Estúdio Cal, voltar ao início">
+    <svg class="nav__bloco" viewBox="0 0 40 40" aria-hidden="true"><use href="#bloco"/></svg>
+    <span class="nav__nome">Estúdio Cal</span>
+  </a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#estudio">Estúdio</a>
+    <a href="#planta">A planta</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#metodo">Método</a>
+    <a href="#perguntas">Perguntas</a>
+  </nav>
+  <a class="botao botao--pequeno nav__cta" href="#contato" data-magnetico>Pedir uma proposta</a>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============================================================ 1. ABERTURA -->
+<section id="topo" class="abertura" data-raiox="Vídeo gerado no Seedance 2.5 (Magnific) a partir de uma imagem do Nano Banana Pro · O vídeo anda conforme a rolagem (scrub com quadro-chave a cada 8 quadros) · Vídeo baixado inteiro como Blob, com anel de carregamento · Legendas em faixas de rolagem, cada uma com a própria entrada · Escurecimento local atrás de cada legenda · No celular, foto parada em alta resolução no lugar do vídeo">
+  <div class="abertura__palco">
+    <div class="abertura__poster" aria-hidden="true"></div>
+    <video class="abertura__video" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="abertura__scrim" aria-hidden="true"></div>
+    <svg class="abertura__anel" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+
+    <div class="faixa faixa--1" data-faixa="0,0.24" data-entrada="desfoque">
+      <p class="faixa__kicker chip">Estúdio Cal · arquitetura de interiores · São Paulo</p>
+      <h1 class="faixa__titulo faixa__titulo--gigante" data-dividir>Entre.</h1>
+      <p class="faixa__sub">Interiores de Lívia Arantes, arquiteta e urbanista.</p>
+    </div>
+
+    <div class="faixa faixa--2" data-faixa="0.31,0.55" data-entrada="aproximar">
+      <p class="faixa__titulo" data-dividir>Você conta como vive.</p>
+      <p class="faixa__sub">A rotina, a luz que entra, o canto do café, onde a bagunça mora.</p>
+    </div>
+
+    <div class="faixa faixa--3" data-faixa="0.62,0.82" data-entrada="acender">
+      <p class="faixa__titulo" data-dividir>A casa acende do seu jeito.</p>
+      <p class="faixa__sub">Cada luz no lugar que você pediu.</p>
+    </div>
+
+    <div class="faixa faixa--fim" data-faixa="0.88,1" data-entrada="subir">
+      <p class="faixa__kicker chip">Lívia Arantes · CAU A000000-0 (exemplo)</p>
+      <p class="faixa__titulo faixa__titulo--marca" data-dividir>Estúdio Cal</p>
+      <p class="faixa__sub faixa__sub--fim">Projeto de interiores com um contato só, prazo combinado por etapa e cada escolha mostrada antes de virar obra.</p>
+      <div class="faixa__acoes">
+        <a class="botao" href="#contato" data-magnetico>Pedir uma proposta</a>
+        <a class="botao botao--vazado" href="#planta">Ver a planta virar casa</a>
+      </div>
+    </div>
+
+    <p class="abertura__dica chip" aria-hidden="true"><span>role</span><i></i></p>
+  </div>
+</section>
+
+<!-- ============================================================ 2. ESTÚDIO -->
+<section id="estudio" class="estudio" data-luz="1" data-raiox="Texto que entra linha por linha (GSAP SplitText) · Luz de cobogó: camada fixa que atravessa a página com a rolagem · Textura de reboco de cal gerada em SVG · Monograma desenhado em SVG">
+  <div class="estudio__grade">
+    <div class="estudio__texto">
+      <p class="rotulo">01 · O estúdio</p>
+      <h2 class="estudio__frase" data-linhas>Casa boa é a que entende a sua rotina <em>antes</em> de escolher o sofá.</h2>
+      <p class="estudio__lede" data-surgir>Eu sou a Lívia. Desenho interiores para quem quer morar melhor sem virar refém da obra. A gente começa conversando, e só depois eu abro a planta.</p>
+    </div>
+    <aside class="estudio__ficha" data-surgir data-raiox-item="Ficha com nome, título e registro, como pede o CAU">
+      <svg class="estudio__mono" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.2" class="desenhar"/>
+        <text x="60" y="73" text-anchor="middle">LA</text>
+      </svg>
+      <dl>
+        <div><dt>Arquiteta e urbanista</dt><dd>Lívia Arantes</dd></div>
+        <div><dt>Registro</dt><dd>CAU A000000-0 (exemplo)</dd></div>
+        <div><dt>Onde</dt><dd>São Paulo, Grande SP e litoral</dd></div>
+        <div><dt>Contato</dt><dd>Um só, do começo ao fim: eu</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <ul class="estudio__fatos" data-surgir>
+    <li><b>Interiores residenciais</b><span>apartamentos e casas</span></li>
+    <li><b>Prazo por etapa</b><span>combinado por escrito</span></li>
+    <li><b>Sem comissão de loja</b><span>indico pelo que serve a você</span></li>
+  </ul>
+</section>
+
+<!-- ============================================================ 3. A PLANTA QUE VIRA CASA (3D) -->
+<section id="planta" class="planta" data-raiox-nome="A planta que vira casa" data-raiox="3D em tempo real no navegador (Three.js) · A planta se desenha, as paredes sobem e os móveis descem com a rolagem · Cobogó montado bloco a bloco (geometria instanciada) · Sombra de verdade: o sol passa pelos furos do cobogó · Móveis da Poly Haven (licença CC0) e móveis desenhados em código · Luz de dia com HDRI da Poly Haven, luz de noite com brilho (bloom) · Arraste para girar · No Raio-X o 3D vira planta azul de arquiteto">
+  <div class="planta__palco">
+    <canvas class="planta__canvas" aria-label="Maquete 3D de uma sala sendo montada" role="img" data-raiox-item="Three.js · cena 3D com sombras e brilho"></canvas>
+    <div class="planta__etiquetas" aria-hidden="true"></div>
+    <div class="planta__ui">
+      <p class="rotulo planta__rotulo">02 · A planta que vira casa</p>
+      <ol class="planta__etapas">
+        <li data-etapa="0"><b>01</b><span><strong>A planta</strong>Tudo começa no papel, com a medida real de cada parede.</span></li>
+        <li data-etapa="1"><b>02</b><span><strong>As paredes</strong>Cal na parede, taco no chão, a janela no lugar.</span></li>
+        <li data-etapa="2"><b>03</b><span><strong>O cobogó</strong>A luz da tarde passa e desenha o chão.</span></li>
+        <li data-etapa="3"><b>04</b><span><strong>Os móveis</strong>Cada peça tem medida e motivo.</span></li>
+        <li data-etapa="4"><b>05</b><span><strong>A noite</strong>Luz baixa e quente, onde você precisa.</span></li>
+      </ol>
+      <div class="planta__controles">
+        <button type="button" class="chave" data-chave-luz aria-pressed="false" data-cursor="trocar a luz">
+          <span class="chave__opcao">Dia</span><span class="chave__trilho"><i></i></span><span class="chave__opcao">Noite</span>
+        </button>
+        <p class="planta__girar" data-girar>arraste para girar</p>
+      </div>
+      <p class="planta__carregando" data-carregando>montando a maquete…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4. ANTES E DEPOIS -->
+<section id="antes-depois" class="antesdepois" data-raiox="Cortina de antes e depois que você arrasta (Pointer Events) · As duas imagens geradas com o mesmo enquadramento (Nano Banana Pro com referência) · Teclado também move a cortina">
+  <div class="antesdepois__topo">
+    <p class="rotulo">03 · O mesmo apartamento</p>
+    <h2 data-linhas>Mesma planta. Outra vida.</h2>
+    <p data-surgir>Um apartamento dos anos 90 em Perdizes, sem quebrar nenhuma parede. Arraste para ver.</p>
+  </div>
+  <figure class="comparar" data-comparar style="--corte:50%">
+    <img class="comparar__depois" src="assets/img/depois.webp" alt="Sala depois do projeto: cobogó, taco, linho e luz quente" loading="lazy" width="1920" height="1072">
+    <div class="comparar__antes"><img src="assets/img/antes.webp" alt="A mesma sala antes do projeto: piso cerâmico bege e paredes brancas" loading="lazy" width="1920" height="1072"></div>
+    <span class="comparar__selo comparar__selo--antes">antes</span>
+    <span class="comparar__selo comparar__selo--depois">depois</span>
+    <div class="comparar__alca" role="slider" tabindex="0" aria-label="Arraste para comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-cursor="arraste" data-raiox-item="Cortina arrastável"><span></span></div>
+    <figcaption>Imagens ilustrativas.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ 5. PROJETOS -->
+<section id="projetos" class="projetos" data-luz="1" data-raiox="Galeria editorial em grade assimétrica · Fotos com movimento de profundidade na rolagem (parallax) · Imagens geradas no Nano Banana Pro, todas no mesmo mundo da abertura · Imagens em WebP com carregamento sob demanda">
+  <div class="projetos__topo">
+    <p class="rotulo">04 · Projetos</p>
+    <h2 data-linhas>Quatro casas, quatro rotinas.</h2>
+  </div>
+  <div class="projetos__grade">
+    <article class="projeto projeto--a" data-surgir>
+      <div class="projeto__foto"><img src="assets/img/cozinha.webp" alt="Cozinha com ilha de travertino, armários de freijó e cobogó" loading="lazy" width="1200" height="1490" data-parallax></div>
+      <p class="projeto__meta"><span>01</span> Cozinha · Perdizes</p>
+      <h3>Uma ilha para a família cozinhar junto</h3>
+      <p class="projeto__aviso">Imagem ilustrativa</p>
+    </article>
+    <article class="projeto projeto--b" data-surgir>
+      <div class="projeto__foto"><img src="assets/img/quarto.webp" alt="Quarto com cabeceira de palhinha e roupa de cama de linho" loading="lazy" width="1200" height="1490" data-parallax></div>
+      <p class="projeto__meta"><span>02</span> Quarto · Vila Mariana</p>
+      <h3>Um quarto que acorda devagar</h3>
+      <p class="projeto__aviso">Imagem ilustrativa</p>
+    </article>
+    <article class="projeto projeto--c" data-surgir>
+      <div class="projeto__foto"><img src="assets/img/varanda.webp" alt="Varanda gourmet com churrasqueira de terracota e vista da cidade" loading="lazy" width="1200" height="1490" data-parallax></div>
+      <p class="projeto__meta"><span>03</span> Varanda · Santos</p>
+      <h3>A varanda virou a sala de jantar</h3>
+      <p class="projeto__aviso">Imagem ilustrativa</p>
+    </article>
+    <article class="projeto projeto--d" data-surgir>
+      <div class="projeto__foto"><img src="assets/img/banheiro.webp" alt="Banheiro com cuba de travertino e azulejo terracota" loading="lazy" width="1200" height="1490" data-parallax></div>
+      <p class="projeto__meta"><span>04</span> Banho · Aclimação</p>
+      <h3>Um banho de terracota e luz natural</h3>
+      <p class="projeto__aviso">Imagem ilustrativa</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 6. MÉTODO -->
+<section id="metodo" class="metodo" data-raiox="Linha do tempo que se desenha com a rolagem (SVG + ScrollTrigger) · Foto fixa enquanto as etapas passam (position: sticky) · Cada etapa acende quando chega na linha">
+  <div class="metodo__grade">
+    <div class="metodo__foto">
+      <img src="assets/img/materiais.webp" alt="Amostras de travertino, freijó, terracota, linho, palhinha e cobogó sobre uma mesa" loading="lazy" width="1200" height="1490">
+      <p class="metodo__legenda">As amostras chegam à sua mesa antes de qualquer compra.</p>
+    </div>
+    <div class="metodo__texto">
+      <p class="rotulo">05 · Método</p>
+      <h2 data-linhas>Cinco etapas, cada uma com prazo.</h2>
+      <p class="metodo__lede" data-surgir>Você sabe o que acontece em cada semana. Os prazos abaixo são uma referência para um apartamento de até 100 m² e entram por escrito na proposta.</p>
+      <div class="etapas">
+        <svg class="etapas__linha" aria-hidden="true" preserveAspectRatio="none"><line x1="1" y1="0" x2="1" y2="100%"/></svg>
+        <ol>
+        <li class="etapa"><span class="etapa__n">1</span><div><h3>Conversa</h3><p>Visita, medidas e muita pergunta sobre como vocês vivem.</p><span class="etapa__prazo">cerca de 1 semana</span></div></li>
+        <li class="etapa"><span class="etapa__n">2</span><div><h3>Estudo de layout</h3><p>Duas ou três plantas possíveis, com a faixa de investimento de cada uma.</p><span class="etapa__prazo">cerca de 2 semanas</span></div></li>
+        <li class="etapa"><span class="etapa__n">3</span><div><h3>Projeto em 3D</h3><p>Você entra na casa antes da obra. O 3D sai das medidas reais.</p><span class="etapa__prazo">2 a 3 semanas</span></div></li>
+        <li class="etapa"><span class="etapa__n">4</span><div><h3>Executivo</h3><p>Os desenhos que a obra e a marcenaria seguem, com cada medida.</p><span class="etapa__prazo">cerca de 3 semanas</span></div></li>
+        <li class="etapa"><span class="etapa__n">5</span><div><h3>Obra acompanhada</h3><p>Visitas combinadas e um contato só para resolver o que aparecer.</p><span class="etapa__prazo">combinado na proposta</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 7. PROPOSTA -->
+<section id="proposta" class="proposta" data-luz="1" data-raiox="Fichas técnicas em fonte mono (IBM Plex Mono) · Régua de latão desenhada em CSS · Nada de tabela de preço, como recomenda o Código de Ética do CAU">
+  <div class="proposta__topo">
+    <p class="rotulo">06 · Proposta</p>
+    <h2 data-linhas>Como a sua proposta é calculada.</h2>
+    <p data-surgir>Sem tabela pronta e sem promoção. Você recebe por escrito o que está incluído e o que não está.</p>
+  </div>
+  <div class="fichas">
+    <article class="ficha" data-surgir><span class="ficha__n">A</span><h3>Metragem</h3><p>O tamanho de cada ambiente que entra no projeto.</p></article>
+    <article class="ficha" data-surgir><span class="ficha__n">B</span><h3>Ambientes</h3><p>Sala, cozinha, quartos, banhos. Pode ser a casa toda ou só uma parte.</p></article>
+    <article class="ficha" data-surgir><span class="ficha__n">C</span><h3>O que entra</h3><p>Marcenaria, iluminação, revestimentos e quantas visitas de obra.</p></article>
+    <article class="ficha" data-surgir><span class="ficha__n">D</span><h3>Prazo</h3><p>A data em que você precisa da casa pronta muda o ritmo do trabalho.</p></article>
+  </div>
+  <p class="proposta__regua" data-surgir><span>Não recebo comissão de loja nem de fornecedor.</span> Quando indico uma peça, é porque ela serve à sua casa.</p>
+</section>
+
+<!-- ============================================================ 8. PERGUNTAS -->
+<section id="perguntas" class="perguntas" data-raiox="Perguntas que abrem e fecham com animação de altura (details + GSAP) · Respostas escritas a partir de reclamações reais de clientes de arquitetura (pesquisa de 04/11/2026)">
+  <div class="perguntas__grade">
+    <div>
+      <p class="rotulo">07 · Perguntas</p>
+      <h2 data-linhas>O que quase todo mundo pergunta.</h2>
+      <figure class="detalhe" data-detalhe data-raiox-item="Detalhe técnico desenhado em SVG que se traça sozinho">
+        <svg viewBox="0 0 320 300" aria-hidden="true">
+          <g class="detalhe__bloco">
+            <path d="M40 40h200v200H40z"/>
+            <circle cx="140" cy="140" r="57"/>
+            <circle cx="70" cy="70" r="21"/><circle cx="210" cy="70" r="21"/><circle cx="70" cy="210" r="21"/><circle cx="210" cy="210" r="21"/>
+          </g>
+          <g class="detalhe__cota">
+            <path d="M40 268h200M40 260v16M240 260v16"/>
+            <path d="M268 40v200M260 40h16M260 240h16"/>
+          </g>
+          <text x="140" y="292" text-anchor="middle">30 cm</text>
+          <text x="300" y="144" text-anchor="middle" transform="rotate(90 300 144)">30 cm</text>
+        </svg>
+        <figcaption>Detalhe do cobogó · bloco de 30 × 30 cm</figcaption>
+      </figure>
+    </div>
+    <div class="faq">
+      <details><summary>E se a obra sair mais cara do que eu esperava?</summary><div><p>O projeto nasce com uma faixa de investimento que você aprova. Cada escolha de material mostra o efeito no custo antes de virar desenho final.</p></div></details>
+      <details><summary>O 3D vai ser igual à obra?</summary><div><p>O 3D sai das medidas reais do apartamento e do mesmo desenho que vai para a obra. Se algo mudar no caminho, a mudança passa por você antes.</p></div></details>
+      <details><summary>Vou conseguir falar com você durante a obra?</summary><div><p>Sim. Você tem um contato só, que sou eu, do primeiro encontro até a entrega.</p></div></details>
+      <details><summary>Quanto tempo leva?</summary><div><p>Para um apartamento de até 100 m², o projeto leva cerca de 8 a 9 semanas, somando as etapas. O prazo da obra depende da construtora e entra combinado na proposta.</p></div></details>
+      <details><summary>Você recebe comissão das lojas que indica?</summary><div><p>Não. Indico fornecedores pelo que serve à sua casa, e você compra onde preferir.</p></div></details>
+      <details><summary>Dá para fazer só um ambiente?</summary><div><p>Dá. Muita gente começa pela sala ou pela cozinha e segue depois.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 9. CONTATO -->
+<section id="contato" class="contato" data-raiox="Último quadro do vídeo da abertura reaproveitado como fundo · Brilho de luminária que respira (CSS) · Formulário com estado de sucesso só no navegador (página de demonstração: nada é enviado) · Botões magnéticos">
+  <div class="contato__fundo" aria-hidden="true"></div>
+  <div class="contato__grade">
+    <div class="contato__texto">
+      <p class="rotulo rotulo--claro">08 · Proposta sem compromisso</p>
+      <h2 data-linhas>Conte como você quer viver aí dentro.</h2>
+      <p data-surgir>Eu respondo com as perguntas certas e uma ideia de prazo. Sem pressa e sem jargão.</p>
+      <p class="contato__zap" data-surgir>WhatsApp <b>(00) 00000-0000</b></p>
+    </div>
+    <form method="dialog" autocomplete="off" class="form" data-form novalidate data-raiox-item="Formulário de demonstração: nada sai do navegador">
+      <label><span>Seu nome</span><input name="nome" autocomplete="off" required></label>
+      <label><span>WhatsApp</span><input name="whats" inputmode="tel" autocomplete="off" placeholder="(00) 00000-0000" required></label>
+      <div class="form__linha">
+        <label><span>Imóvel</span><select name="imovel"><option>Apartamento</option><option>Casa</option></select></label>
+        <label><span>Metragem (m²)</span><input name="m2" inputmode="numeric" placeholder="ex.: 80"></label>
+      </div>
+      <label><span>O que você quer mudar?</span><textarea name="msg" rows="3" placeholder="Ex.: sala e cozinha integradas, mais luz, um canto para trabalhar."></textarea></label>
+      <button class="botao botao--claro" type="submit" data-magnetico>Pedir uma proposta</button>
+      <p class="form__ok" role="status" hidden>Tudo certo por aqui. Esta é uma página de demonstração, então nenhuma mensagem foi enviada.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape" data-raiox="Rodapé com nome, título profissional e registro (Resolução CAU/BR 75/2014) · Aviso de marca fictícia">
+  <div class="rodape__grade">
+    <div class="rodape__marca"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bloco"/></svg><span>Estúdio Cal</span></div>
+    <p>Lívia Arantes · arquiteta e urbanista · CAU A000000-0 (exemplo)<br>São Paulo, SP · WhatsApp (00) 00000-0000</p>
+    <p class="rodape__aviso">Marca, pessoas e números fictícios. Página de demonstração. Imagens e vídeo gerados com IA. Móveis 3D e texturas: Poly Haven (CC0).</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bloco" viewBox="0 0 40 40">
+      <path fill="currentColor" fill-rule="evenodd" d="M2 2h36v36H2z M20 11a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M8 8h6.5a6.5 6.5 0 0 1-6.5 6.5z M32 8v6.5a6.5 6.5 0 0 1-6.5-6.5z M8 32v-6.5a6.5 6.5 0 0 1 6.5 6.5z M32 32h-6.5a6.5 6.5 0 0 1 6.5-6.5z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap/SplitText.min.js"></script>
+<script src="vendor/lenis/lenis.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

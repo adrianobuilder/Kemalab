@@ -25,7 +25,7 @@ interface ContactChapterProps {
 }
 
 const FOOTER_NAV_LINKS = [
-  { label: 'Portfólio & Cases', target: 'portfolio' },
+  { label: 'Portfólio & Cases', target: '#projetos' },
   { label: 'Soluções & Serviços', target: '#engenharia' },
   { label: 'Nosso Processo', target: '#processo' },
   { label: 'Perguntas Frequentes', target: '#faq' },
